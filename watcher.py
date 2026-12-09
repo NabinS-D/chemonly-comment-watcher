@@ -405,7 +405,7 @@ def main() -> int:
                     pass
             try:
                 thread = graph("GET", f"{c['id']}/comments", {
-                    "fields": "id,from{id},message,created_time",
+                    "fields": "id,from{id,name},message,created_time",
                     "filter": "stream", "limit": 50,
                 }).get("data", [])
             except SweepError as e:
