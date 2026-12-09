@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""ChemistryOnly comment watcher.
+
+Sweeps the ChemistryOnly Facebook Page for new reels/posts and unanswered
+comments, and posts first-comments / replies in the ChemistryOnly voice
+using Gemini (free tier) to write the text.
+
+Runs on GitHub Actions every 30 minutes. State is persisted by committing
+the state/ directory back to the repo after each run.
+
+Environment:
+    FB_PAGE_TOKEN   (required) Page access token
+    FB_PAGE_ID      (optional) defaults to 1546725888520078
+    GEMINI_API_KEY  (required unless DRY_RUN=1 and no comments needed)
+    DRY_RUN         "1" = report only, never POST to Facebook (default "1")
+"""
+
+import json
+import os
+import random
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+GRAPH = "https://graph.facebook.com/v27.0"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/models/"
+    f"{GEMINI_MODEL}:generateContent"
+)
+
+PAGE_ID = os.environ.get("FB_PAGE_ID", "1546725888520078")
+TOKEN = os.environ.get("FB_PAGE_TOKEN", "")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+DRY_RUN = os.environ.get("DRY_RUN", "1") == "1"
+
+WINDOW_DAYS = 7
+MAX_FIRST_COMMENTS = 3
+MAX_REPLIES = 8
+REQUEST_TIMEOUT = 25
+CTA_MEMORY = 5
+
+STATE_DIR = Path(__file__).parent / "state"
+STATE_FILE = STATE_DIR / "state.json"
+REGISTRY_FILE = STATE_DIR / "posted_registry.json"
+
+CTA_VARIANTS = [
+    "Follow for daily chemistry wow ✨",
+    "More everyday science tomorrow ⚗️",
+    "New experiment drops daily ⚡",
+    "Follow along for more science gems 🧪",
+    "Daily chemistry drops — hit follow 👇",
+    "Follow for your daily dose of wow 🔬",
+]
+
+ANTI_SLOP = (
+    "Never use these words or constructions: delve, unlock, unleash, game-changer, "
+    "cutting-edge, harness, elevate, tapestry, realm, 'isn't just X, it's Y', "
+    "'this changes everything', 'here's the thing'."
+)
+
+
+class SweepError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- Graph API
+
+def graph(method: str, path: str, params: dict | None = None, body: dict | None = None) -> dict:
+    params = dict(params or {})
+    params["access_token"] = TOKEN
+    url = f"{GRAPH}/{path}?{urllib.parse.urlencode(params)}"
+    data = None
+    headers = {}
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            payload = json.loads(e.read().decode())
+        except Exception:
+            payload = {}
+        err = (payload.get("error") or {})
+        code = err.get("code")
+        msg = err.get("message", str(e))
+        if code in (190, 102, 10):
+            raise SweepError(f"TOKEN/PERMISSION ERROR (code {code}): {msg}")
+        if code == 4 or code == 17:
+            raise SweepError(f"RATE LIMITED (code {code}): {msg}")
+        raise SweepError(f"Graph API error on {method} /{path}: {msg}")
+    except urllib.error.URLError as e:
+        raise SweepError(f"Network error on {method} /{path}: {e}")
+
+
+# ---------------------------------------------------------------- Gemini
+
+def gemini(prompt: str) -> str:
+    if not GEMINI_KEY:
+        raise SweepError("GEMINI_API_KEY missing but a comment needs to be written")
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 1.0, "maxOutputTokens": 200},
+    }
+    req = urllib.request.Request(
+        f"{GEMINI_URL}?key={urllib.parse.quote(GEMINI_KEY)}",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+        out = json.loads(resp.read().decode())
+    try:
+        return out["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except (KeyError, IndexError):
+        raise SweepError(f"Gemini returned no text: {json.dumps(out)[:300]}")
+
+
+VOICE_RULES = f"""You write Facebook comments for "ChemistryOnly", a page about fun everyday
+chemistry. Voice: short, punchy, human, playful. 1-2 sentences maximum, 1-3 emojis,
+always include at least one CONCRETE number or fact tied to the exact topic.
+ONLY state facts you are certain are scientifically true. NEVER invent or estimate
+numbers — if you don't know a precise figure, use a well-known qualitative fact
+instead. {ANTI_SLOP}
+Never mention view counts, "viral", or that content is reposted.
+NEVER give medical or health advice; never say anything cures or treats anything.
+You may warmly acknowledge the commenter but stay on the science."""
+
+
+def write_comment(caption: str, cta: str) -> str:
+    caption = (caption or "")[:600] or "(no caption — judge from context)"
+    prompt = f"""{VOICE_RULES}
+
+Write ONE first-comment on this new ChemistryOnly post. End with exactly this
+follow prompt (keep it verbatim, on its own or at the end): "{cta}"
+
+Post caption:
+\"\"\"{caption}\"\"\"
+
+Reply with ONLY the comment text."""
+    return gemini(prompt)
+
+
+def write_reply(caption: str, user_comment: str, commenter_name: str, cta: str) -> str:
+    caption = (caption or "")[:400] or "(no caption)"
+    user_comment = (user_comment or "")[:400]
+    prompt = f"""{VOICE_RULES}
+
+Reply to this comment on a ChemistryOnly post. Match the commenter's language
+(if they write in Hindi/Hinglish/other, reply in that language). If it is just a
+one-word compliment or emoji, reply with a short warm thank-you + the follow
+prompt. Otherwise add one small related science nugget. End with exactly this
+follow prompt: "{cta}"
+
+Commenter name: {commenter_name}
+Their comment: \"{user_comment}\"
+
+Post caption for context:
+\"\"\"{caption}\"\"\"
+
+Reply with ONLY the reply text."""
+    return gemini(prompt)
+
+
+# ---------------------------------------------------------------- State
+
+def load_json(path: Path, default):
+    if path.exists():
+        try:
+            return json.loads(path.read_text())
+        except Exception:
+            pass
+    return default
+
+
+def save_json(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def pick_cta(state: dict) -> str:
+    recent = state.get("recent_ctas", [])
+    fresh = [c for c in CTA_VARIANTS if c not in recent]
+    if not fresh:
+        fresh = CTA_VARIANTS[:]
+        state["recent_ctas"] = []
+    cta = random.choice(fresh)
+    state["recent_ctas"] = (recent + [cta])[-CTA_MEMORY:]
+    return cta
+
+
+# ---------------------------------------------------------------- Sweep
+
+def created_within(dt_str: str) -> bool:
+    try:
+        dt = datetime.strptime(dt_str, "%Y-%m-%dT%H:%M:%S%z")
+    except (ValueError, TypeError):
+        return False
+    return dt >= datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)
+
+
+def main() -> int:
+    if not TOKEN:
+        print("FATAL: FB_PAGE_TOKEN not set")
+        return 2
+
+    print(f"=== ChemistryOnly sweep | DRY_RUN={DRY_RUN} | {datetime.now(timezone.utc).isoformat()}")
+
+    me = graph("GET", "me", {"fields": "id,name"})
+    if me.get("id") != PAGE_ID:
+        print(f"FATAL: token resolves to {me.get('id')} ({me.get('name')}), expected {PAGE_ID}")
+        return 2
+    print(f"[health] OK: {me.get('name')} ({me.get('id')})")
+
+    items: dict[str, dict] = {}
+    for kind, edge in (("reel", "video_reels"), ("post", "posts")):
+        fields = "id,permalink_url,created_time,message,description" if kind == "reel" \
+            else "id,permalink_url,created_time,message"
+        try:
+            data = graph("GET", f"{PAGE_ID}/{edge}", {"fields": fields, "limit": 10})
+        except SweepError as e:
+            print(f"[warn] could not list {edge}: {e}")
+            continue
+        for it in data.get("data", []):
+            it["_kind"] = kind
+            items[it["id"]] = it
+
+    recent = [it for it in items.values() if created_within(it.get("created_time", ""))]
+    recent.sort(key=lambda x: x.get("created_time", ""), reverse=True)
+    print(f"[items] {len(items)} fetched, {len(recent)} within {WINDOW_DAYS} days")
+
+    state = load_json(STATE_FILE, {"recent_ctas": []})
+    registry = load_json(REGISTRY_FILE, [])
+    posted_first, posted_replies, hidden, errors = 0, 0, 0, 0
+    actions: list[str] = []
+
+    def caption_of(it: dict) -> str:
+        return it.get("message") or it.get("description") or ""
+
+    for it in recent:
+        if posted_first >= MAX_FIRST_COMMENTS and posted_replies >= MAX_REPLIES:
+            break
+        iid = it["id"]
+        cap = caption_of(it)
+        try:
+            comments = graph("GET", f"{iid}/comments", {
+                "fields": "id,from{id,name},message,created_time",
+                "filter": "toplevel", "limit": 50,
+            }).get("data", [])
+        except SweepError as e:
+            print(f"[warn] comments for {iid}: {e}")
+            errors += 1
+            continue
+
+        page_commented = any((c.get("from") or {}).get("id") == PAGE_ID for c in comments)
+
+        # --- first comment
+        if not page_commented and posted_first < MAX_FIRST_COMMENTS:
+            cta = pick_cta(state)
+            try:
+                text = write_comment(cap, cta)
+            except SweepError as e:
+                print(f"[warn] gemini first-comment for {iid}: {e}")
+                errors += 1
+            else:
+                if DRY_RUN:
+                    actions.append(f"FIRST COMMENT on {it['_kind']} {iid}:\n    {text}")
+                else:
+                    try:
+                        res = graph("POST", f"{iid}/comments", body={"message": text})
+                    except SweepError as e:
+                        print(f"[warn] post first-comment on {iid}: {e}")
+                        errors += 1
+                    else:
+                        actions.append(f"FIRST COMMENT on {it['_kind']} {iid} (id {res.get('id')}):\n    {text}")
+                        registry.append({
+                            "ts": datetime.now(timezone.utc).isoformat(),
+                            "type": "first_comment", "target": iid,
+                            "comment_id": res.get("id"), "text": text,
+                        })
+                posted_first += 1
+                time.sleep(2)
+
+        # --- replies
+        for c in comments:
+            if posted_replies >= MAX_REPLIES:
+                break
+            frm = c.get("from")
+            if not frm or not frm.get("id"):
+                hidden += 1
+                continue
+            if frm.get("id") == PAGE_ID:
+                continue
+            try:
+                replies = graph("GET", f"{c['id']}/comments", {
+                    "fields": "id,from{id},message", "limit": 30,
+                }).get("data", [])
+            except SweepError as e:
+                print(f"[warn] replies of {c['id']}: {e}")
+                errors += 1
+                continue
+            if any((r.get("from") or {}).get("id") == PAGE_ID for r in replies):
+                continue
+            cta = pick_cta(state)
+            try:
+                text = write_reply(cap, c.get("message", ""), frm.get("name", ""), cta)
+            except SweepError as e:
+                print(f"[warn] gemini reply to {c['id']}: {e}")
+                errors += 1
+                continue
+            if DRY_RUN:
+                actions.append(f"REPLY to {frm.get('name')} on {c['id']}:\n    {text}")
+            else:
+                try:
+                    res = graph("POST", f"{c['id']}/comments", body={"message": text})
+                except SweepError as e:
+                    print(f"[warn] post reply to {c['id']}: {e}")
+                    errors += 1
+                    continue
+                actions.append(f"REPLY to {frm.get('name')} on {c['id']} (id {res.get('id')}):\n    {text}")
+                registry.append({
+                    "ts": datetime.now(timezone.utc).isoformat(),
+                    "type": "reply", "target": c["id"],
+                    "comment_id": res.get("id"), "text": text,
+                })
+            posted_replies += 1
+            time.sleep(2)
+
+    save_json(STATE_FILE, state)
+    if not DRY_RUN:
+        save_json(REGISTRY_FILE, registry)
+
+    print("\n=== SUMMARY ===")
+    print(f"first comments: {posted_first} | replies: {posted_replies} | hidden skipped: {hidden} | errors: {errors}")
+    if actions:
+        print("\n".join(actions))
+    else:
+        print("nothing to do this sweep")
+    if DRY_RUN:
+        print("\n(DRY RUN — nothing was posted to Facebook)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SweepError as e:
+        print(f"FATAL: {e}")
+        sys.exit(2)
