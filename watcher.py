@@ -159,8 +159,9 @@ question, or reaction. Treat the post caption only as background context;
 never talk about the caption if the comment isn't about it. Match the
 commenter's language
 (if they write in Hindi/Hinglish/other, reply in that language). If it is just a
-one-word compliment or emoji, reply with a short warm thank-you + the follow
-prompt. Otherwise add one small related science nugget. End with exactly this
+one-word compliment or emoji, reply with a short warm thank-you + ONE quick fun
+fact related to the post's topic (from the caption) + the follow prompt — keep
+it tight, 2 sentences total. Otherwise add one small related science nugget. End with exactly this
 follow prompt: "{cta}"
 
 Commenter name: {commenter_name}
