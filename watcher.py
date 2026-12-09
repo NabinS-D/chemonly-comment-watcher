@@ -169,9 +169,8 @@ Reply with ONLY the comment text."""
 def write_reply(caption: str, user_comment: str, commenter_name: str, cta: str) -> str:
     caption = (caption or "")[:400] or "(no caption)"
     user_comment = (user_comment or "")[:400]
-    prompt = f"""{VOICE_RULES}
-
-Reply to this comment on a ChemistryOnly post. Base your reply FIRST and
+    if re.search(r"\w", user_comment):
+        task = """Reply to this comment on a ChemistryOnly post. Base your reply FIRST and
 primarily on the commenter's own message below — answer their actual words,
 question, or reaction. Treat the post caption only as background context;
 never talk about the caption if the comment isn't about it. Match the
@@ -179,11 +178,22 @@ commenter's language
 (if they write in Hindi/Hinglish/other, reply in that language). If it is just a
 one-word compliment or emoji, reply with a short warm thank-you + ONE quick fun
 fact related to the post's topic (from the caption) + the follow prompt — keep
-it tight, 2 sentences total. Otherwise add one small related science nugget. End with exactly this
+it tight, 2 sentences total. Otherwise add one small related science nugget."""
+        comment_block = f"Commenter name: {commenter_name}\nTheir comment: \"{user_comment}\""
+    else:
+        # Reaction-only comment: sticker, GIF, photo, or emoji with no words.
+        task = """The commenter posted NO readable words — only a reaction (sticker,
+GIF, photo, or emoji-only). NEVER pretend they wrote anything and NEVER open
+with agreement like "Haha true" or "So true" — do not quote or paraphrase them.
+Open with a short warm thank-you for the reaction, then ONE fun fact tied to
+the post's topic (from the caption). Keep it tight, 2 sentences total."""
+        comment_block = f"Commenter name: {commenter_name}\nTheir comment: (reaction only — no text)"
+    prompt = f"""{VOICE_RULES}
+
+{task}. End with exactly this
 follow prompt: "{cta}"
 
-Commenter name: {commenter_name}
-Their comment: \"{user_comment}\"
+{comment_block}
 
 Post caption for context:
 \"\"\"{caption}\"\"\"
