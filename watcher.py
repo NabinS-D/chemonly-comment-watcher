@@ -18,6 +18,7 @@ Environment:
 import json
 import os
 import random
+import re
 import sys
 import time
 import urllib.error
@@ -43,6 +44,11 @@ MAX_FIRST_COMMENTS = 3
 MAX_REPLIES = 8
 MAX_REPLIES_PER_THREAD = 2
 REPLY_COOLDOWN_HOURS = 6
+# Hidden-author comments: Facebook omits `from` on comments under privacy or
+# integrity holds while keeping the text readable. Reply only to substantive,
+# link-free messages so genuine privacy-restricted users still get answers.
+HIDDEN_MIN_CHARS = 30
+_HAS_URL = re.compile(r"https?://|www\.", re.IGNORECASE)
 REQUEST_TIMEOUT = 25
 CTA_MEMORY = 5
 
@@ -385,12 +391,17 @@ def main() -> int:
         for c in comments:
             if posted_replies >= MAX_REPLIES:
                 break
-            frm = c.get("from")
-            if not frm or not frm.get("id"):
-                hidden += 1
+            frm = c.get("from") or {}
+            frm_id = frm.get("id")
+            if frm_id == PAGE_ID:
                 continue
-            if frm.get("id") == PAGE_ID:
-                continue
+            c_msg = (c.get("message") or "").strip()
+            if not frm_id:
+                # Identity hidden by Facebook. Answer readable, substantive,
+                # link-free messages; skip short or link-bearing ones silently.
+                if len(c_msg) < HIDDEN_MIN_CHARS or _HAS_URL.search(c_msg):
+                    hidden += 1
+                    continue
             # Registry-backed cooldown: guards against Graph API read lag,
             # where a Page reply posted minutes ago may not yet appear in the
             # thread listing and would trigger a duplicate reply.
@@ -432,8 +443,8 @@ def main() -> int:
                 target_name = target["from"].get("name", "")
             else:
                 target_id = c["id"]
-                target_msg = c.get("message", "")
-                target_name = frm.get("name", "")
+                target_msg = c_msg
+                target_name = frm.get("name", "") or "a reader"
             cta = pick_cta(state)
             try:
                 text = write_reply(cap, target_msg, target_name, cta)
