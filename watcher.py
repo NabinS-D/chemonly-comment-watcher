@@ -153,7 +153,11 @@ def write_reply(caption: str, user_comment: str, commenter_name: str, cta: str) 
     user_comment = (user_comment or "")[:400]
     prompt = f"""{VOICE_RULES}
 
-Reply to this comment on a ChemistryOnly post. Match the commenter's language
+Reply to this comment on a ChemistryOnly post. Base your reply FIRST and
+primarily on the commenter's own message below — answer their actual words,
+question, or reaction. Treat the post caption only as background context;
+never talk about the caption if the comment isn't about it. Match the
+commenter's language
 (if they write in Hindi/Hinglish/other, reply in that language). If it is just a
 one-word compliment or emoji, reply with a short warm thank-you + the follow
 prompt. Otherwise add one small related science nugget. End with exactly this
