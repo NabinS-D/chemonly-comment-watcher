@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-09T09:27:32.321112+00:00",
+  "updated_at": "2026-12-09T09:32:53.670022+00:00",
   "window_days": 7,
   "posts": [
+    {
+      "id": "1546725888520078_122111877975560724",
+      "kind": "post",
+      "created_time": "2026-12-09T09:30:00+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111877975560724",
+      "caption": "Your next phone battery might be made of sand\n\nSilicon can hold about 10 times more lithium than the graphite inside your current battery. O",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122111876955560724",
       "kind": "post",
@@ -27,7 +38,7 @@
       "caption": "\"Forever chemicals\" just stopped being forever\n\nPFAS are everywhere. Nonstick pans. Rain jackets. Fast-food wrappers. And yes — in the blood",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 1,
+      "top_level_comments": 2,
       "user_comments": []
     },
     {
@@ -169,17 +180,6 @@
       "created_time": "2026-12-07T22:00:13+0000",
       "permalink": "/reel/1541210991235750/",
       "caption": "Does a warm cup of milk at night actually help you fall asleep, or is it just a cozy habit?\n\nMilk contains tryptophan — an amino acid your b",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
-    },
-    {
-      "id": "1546725888520078_122111086395560724",
-      "kind": "post",
-      "created_time": "2026-12-07T17:00:01+0000",
-      "permalink": "https://www.facebook.com/122110396155560724/posts/122111086395560724",
-      "caption": "Soap + 20 seconds of scrubbing matters way more than water temperature — because soap lifts germs right off your skin in warm or cool water!",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 1,
