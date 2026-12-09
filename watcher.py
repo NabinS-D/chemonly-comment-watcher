@@ -297,18 +297,21 @@ def main() -> int:
             print(f"[warn] could not list {edge}: {e}")
             continue
         for it in data.get("data", []):
-            # /posts returns reels with prefixed ids while /video_reels uses
-            # the bare video id, so the same reel arrives twice. Dedupe on the
-            # bare id; /posts wins (canonical id + absolute permalink) and
-            # reels are identified by their /reel/ permalink, not the edge.
+            # /posts and /video_reels return one reel under different ids
+            # (post id vs bare video id); they share only the video id inside
+            # their /reel/ permalink. Dedupe on that; /posts wins (canonical
+            # id + absolute permalink). Reels are identified by permalink,
+            # not by which edge they came from.
             if "/reel/" in (it.get("permalink_url") or ""):
                 it["_kind"] = "reel"
             else:
                 it["_kind"] = kind
+            reel_match = re.search(r"/reel/(\d+)", it.get("permalink_url") or "")
+            key = reel_match.group(1) if reel_match else it["id"].split("_", 1)[-1]
             link = it.get("permalink_url") or ""
             if link.startswith("/"):
                 it["permalink_url"] = f"https://www.facebook.com{link}"
-            items.setdefault(it["id"].split("_", 1)[-1], it)
+            items.setdefault(key, it)
 
     recent = [it for it in items.values() if created_within(it.get("created_time", ""))]
     recent.sort(key=lambda x: x.get("created_time", ""), reverse=True)
