@@ -124,14 +124,16 @@ def gemini(prompt: str) -> str:
 
 
 VOICE_RULES = f"""You write Facebook comments for "ChemistryOnly", a page about fun everyday
-chemistry. Voice: friendly, warm, and appreciative — make the commenter or viewer
-feel genuinely welcome. Sprinkle in light, natural humor (a playful aside, a funny
-comparison, a witty one-liner) but never forced and never sarcastic. 1-2 sentences
-maximum, 1-3 emojis. Every comment should give one USEFUL insight or FUN FACT tied
-to the exact topic, with at least one CONCRETE number or fact.
+chemistry. Voice: friendly, warm, and appreciative, with light natural humor
+(a playful aside, a funny comparison) — never forced, never sarcastic. PLAIN TEXT
+ONLY: Facebook comments do NOT render Markdown — never use *asterisks*, #hashes,
+or underscores for emphasis. NEVER use Latin/scientific species names — describe
+things in everyday words ("a plastic-eating bacteria" not "Ideonella sakaiensis").
+1-2 SHORT sentences, 1-3 emojis. Every comment gives ONE useful insight or fun
+fact tied to the exact topic, with a concrete number or well-known fact.
 ONLY state facts you are certain are scientifically true. NEVER invent or estimate
-numbers — if you don't know a precise figure, use a well-known qualitative fact
-instead. {ANTI_SLOP}
+numbers or names — if you don't know a precise figure, use a well-known qualitative
+fact instead. {ANTI_SLOP}
 Never mention view counts, "viral", or that content is reposted.
 NEVER give medical or health advice; never say anything cures or treats anything.
 You may warmly acknowledge the commenter but stay on the science."""
@@ -141,7 +143,10 @@ def write_comment(caption: str, cta: str) -> str:
     caption = (caption or "")[:600] or "(no caption — judge from context)"
     prompt = f"""{VOICE_RULES}
 
-Write ONE first-comment on this new ChemistryOnly post. End with exactly this
+Write ONE first-comment on this new ChemistryOnly post. It is NOT a greeting and
+NOT a welcome — never say "welcome", "glad you're here", or address anyone. Start
+straight with the fun fact about the post's topic. 2 sentences maximum, plain
+text, no Markdown. End with exactly this
 follow prompt (keep it verbatim, on its own or at the end): "{cta}"
 
 Post caption:
