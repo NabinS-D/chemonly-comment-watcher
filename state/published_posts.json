@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:15:10.561548+00:00",
+  "updated_at": "2026-12-09T15:15:59.584778+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -86,14 +86,14 @@
       "top_level_comments": 3,
       "user_comments": [
         {
-          "name": "(hidden)",
-          "message": "This discovery is a powerful reminder that science doesn't always move forward through carefully planned experiments; sometimes, its greates",
-          "created_time": "2026-12-09T05:14:53+0000"
-        },
-        {
           "name": "A Star Fashion & Sourcing",
           "message": "Awesome work. Thanks",
           "created_time": "2026-12-09T15:05:28+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "This discovery is a powerful reminder that science doesn't always move forward through carefully planned experiments; sometimes, its greates",
+          "created_time": "2026-12-09T05:14:53+0000"
         }
       ]
     },
