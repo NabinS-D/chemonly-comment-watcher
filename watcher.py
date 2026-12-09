@@ -41,6 +41,7 @@ DRY_RUN = os.environ.get("DRY_RUN", "1") == "1"
 WINDOW_DAYS = 7
 MAX_FIRST_COMMENTS = 3
 MAX_REPLIES = 8
+MAX_REPLIES_PER_THREAD = 2
 REQUEST_TIMEOUT = 25
 CTA_MEMORY = 5
 
@@ -312,35 +313,56 @@ def main() -> int:
             if frm.get("id") == PAGE_ID:
                 continue
             try:
-                replies = graph("GET", f"{c['id']}/comments", {
-                    "fields": "id,from{id},message", "limit": 30,
+                thread = graph("GET", f"{c['id']}/comments", {
+                    "fields": "id,from{id},message,created_time",
+                    "filter": "stream", "limit": 50,
                 }).get("data", [])
             except SweepError as e:
                 print(f"[warn] replies of {c['id']}: {e}")
                 errors += 1
                 continue
-            if any((r.get("from") or {}).get("id") == PAGE_ID for r in replies):
+            page_replies = [r for r in thread if (r.get("from") or {}).get("id") == PAGE_ID]
+            if len(page_replies) >= MAX_REPLIES_PER_THREAD:
                 continue
+            if page_replies:
+                # Follow-up mode: answer the newest message posted after the
+                # Page's last reply. If the Page has the last word, skip.
+                last_page_ts = max(r.get("created_time", "") for r in page_replies)
+                follow_ups = [
+                    r for r in thread
+                    if r.get("from") and r["from"].get("id") != PAGE_ID
+                    and r.get("created_time", "") > last_page_ts
+                ]
+                if not follow_ups:
+                    continue
+                target = max(follow_ups, key=lambda r: r.get("created_time", ""))
+                target_id = target["id"]
+                target_msg = target.get("message", "")
+                target_name = target["from"].get("name", "")
+            else:
+                target_id = c["id"]
+                target_msg = c.get("message", "")
+                target_name = frm.get("name", "")
             cta = pick_cta(state)
             try:
-                text = write_reply(cap, c.get("message", ""), frm.get("name", ""), cta)
+                text = write_reply(cap, target_msg, target_name, cta)
             except SweepError as e:
-                print(f"[warn] gemini reply to {c['id']}: {e}")
+                print(f"[warn] gemini reply to {target_id}: {e}")
                 errors += 1
                 continue
             if DRY_RUN:
-                actions.append(f"REPLY to {frm.get('name')} on {c['id']}:\n    {text}")
+                actions.append(f"REPLY to {target_name} on {target_id}:\n    {text}")
             else:
                 try:
-                    res = graph("POST", f"{c['id']}/comments", body={"message": text})
+                    res = graph("POST", f"{target_id}/comments", body={"message": text})
                 except SweepError as e:
-                    print(f"[warn] post reply to {c['id']}: {e}")
+                    print(f"[warn] post reply to {target_id}: {e}")
                     errors += 1
                     continue
-                actions.append(f"REPLY to {frm.get('name')} on {c['id']} (id {res.get('id')}):\n    {text}")
+                actions.append(f"REPLY to {target_name} on {target_id} (id {res.get('id')}):\n    {text}")
                 registry.append({
                     "ts": datetime.now(timezone.utc).isoformat(),
-                    "type": "reply", "target": c["id"],
+                    "type": "reply", "target": target_id,
                     "comment_id": res.get("id"), "text": text,
                 })
             posted_replies += 1
