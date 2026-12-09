@@ -42,6 +42,7 @@ WINDOW_DAYS = 7
 MAX_FIRST_COMMENTS = 3
 MAX_REPLIES = 8
 MAX_REPLIES_PER_THREAD = 2
+REPLY_COOLDOWN_HOURS = 6
 REQUEST_TIMEOUT = 25
 CTA_MEMORY = 5
 
@@ -390,6 +391,18 @@ def main() -> int:
                 continue
             if frm.get("id") == PAGE_ID:
                 continue
+            # Registry-backed cooldown: guards against Graph API read lag,
+            # where a Page reply posted minutes ago may not yet appear in the
+            # thread listing and would trigger a duplicate reply.
+            cooldown = state.setdefault("thread_last_reply", {})
+            last_ts = cooldown.get(c["id"], "")
+            if last_ts:
+                try:
+                    last_dt = datetime.fromisoformat(last_ts)
+                    if datetime.now(timezone.utc) - last_dt < timedelta(hours=REPLY_COOLDOWN_HOURS):
+                        continue
+                except ValueError:
+                    pass
             try:
                 thread = graph("GET", f"{c['id']}/comments", {
                     "fields": "id,from{id},message,created_time",
@@ -438,6 +451,7 @@ def main() -> int:
                     errors += 1
                     continue
                 actions.append(f"REPLY to {target_name} on {target_id} (id {res.get('id')}):\n    {text}")
+                cooldown[c["id"]] = datetime.now(timezone.utc).isoformat()
                 registry.append({
                     "ts": datetime.now(timezone.utc).isoformat(),
                     "type": "reply", "target": target_id,
