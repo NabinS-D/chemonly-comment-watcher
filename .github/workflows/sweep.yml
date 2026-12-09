@@ -44,5 +44,6 @@ jobs:
             echo "no state changes"
           else
             git commit -m "chore: sweep state update [skip ci]"
-            git push
+            git pull --rebase origin main || true
+            git push || (git pull --rebase origin main && git push)
           fi
