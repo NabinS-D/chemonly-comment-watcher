@@ -1,9 +1,5 @@
 name: ChemistryOnly sweep
 
-concurrency:
-  group: chemonly-sweep
-  cancel-in-progress: false
-
 on:
   schedule:
     - cron: "*/30 * * * *"
