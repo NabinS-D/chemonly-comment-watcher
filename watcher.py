@@ -288,7 +288,7 @@ def main() -> int:
     print(f"[health] OK: {me.get('name')} ({me.get('id')})")
 
     items: dict[str, dict] = {}
-    for kind, edge in (("reel", "video_reels"), ("post", "posts")):
+    for kind, edge in (("post", "posts"), ("reel", "video_reels")):
         fields = "id,permalink_url,created_time,message,description" if kind == "reel" \
             else "id,permalink_url,created_time,message"
         try:
@@ -297,8 +297,18 @@ def main() -> int:
             print(f"[warn] could not list {edge}: {e}")
             continue
         for it in data.get("data", []):
-            it["_kind"] = kind
-            items[it["id"]] = it
+            # /posts returns reels with prefixed ids while /video_reels uses
+            # the bare video id, so the same reel arrives twice. Dedupe on the
+            # bare id; /posts wins (canonical id + absolute permalink) and
+            # reels are identified by their /reel/ permalink, not the edge.
+            if "/reel/" in (it.get("permalink_url") or ""):
+                it["_kind"] = "reel"
+            else:
+                it["_kind"] = kind
+            link = it.get("permalink_url") or ""
+            if link.startswith("/"):
+                it["permalink_url"] = f"https://www.facebook.com{link}"
+            items.setdefault(it["id"].split("_", 1)[-1], it)
 
     recent = [it for it in items.values() if created_within(it.get("created_time", ""))]
     recent.sort(key=lambda x: x.get("created_time", ""), reverse=True)
@@ -350,12 +360,12 @@ def main() -> int:
             pub["top_level_comments"] = len(comments)
             pub["user_comments"] = [
                 {
-                    "name": (c.get("from") or {}).get("name", ""),
-                    "message": (c.get("message") or "")[:140],
+                    "name": (c.get("from") or {}).get("name", "") or "(hidden)",
+                    "message": (c.get("message") or "(no text)")[:140],
                     "created_time": c.get("created_time", ""),
                 }
                 for c in comments
-                if (c.get("from") or {}).get("id") not in (None, PAGE_ID)
+                if (c.get("from") or {}).get("id") != PAGE_ID
             ][-5:]
 
         # --- first comment
