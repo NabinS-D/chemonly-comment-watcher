@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T10:23:24.628502+00:00",
+  "updated_at": "2026-12-09T10:26:44.068698+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -10,8 +10,14 @@
       "caption": "Your next phone battery might be made of sand\n\nSilicon can hold about 10 times more lithium than the graphite inside your current battery. O",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Naa Bbin Dhaami",
+          "message": "(no text)",
+          "created_time": "2026-12-09T10:26:00+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111876955560724",
