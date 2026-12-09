@@ -460,6 +460,72 @@ def main() -> int:
             posted_replies += 1
             time.sleep(2)
 
+        # --- follow-ups on threads rooted at the Page's own comments
+        # The top-level fetch above only exposes threads rooted at user
+        # comments. Replies to the Page's first comment are children of a
+        # Page-owned top-level comment and would never be seen, so scan
+        # Page-owned top-level comments for new user children here.
+        for c in comments:
+            if posted_replies >= MAX_REPLIES:
+                break
+            if (c.get("from") or {}).get("id") != PAGE_ID:
+                continue
+            cooldown = state.setdefault("thread_last_reply", {})
+            last_ts = cooldown.get(c["id"], "")
+            if last_ts:
+                try:
+                    last_dt = datetime.fromisoformat(last_ts)
+                    if datetime.now(timezone.utc) - last_dt < timedelta(hours=REPLY_COOLDOWN_HOURS):
+                        continue
+                except ValueError:
+                    pass
+            try:
+                thread = graph("GET", f"{c['id']}/comments", {
+                    "fields": "id,from{id,name},message,created_time",
+                    "filter": "stream", "limit": 50,
+                }).get("data", [])
+            except SweepError as e:
+                print(f"[warn] replies of {c['id']}: {e}")
+                errors += 1
+                continue
+            page_replies = [r for r in thread if (r.get("from") or {}).get("id") == PAGE_ID]
+            if len(page_replies) >= MAX_REPLIES_PER_THREAD:
+                continue
+            last_page_ts = max((r.get("created_time", "") for r in page_replies), default="")
+            follow_ups = [
+                r for r in thread
+                if r.get("from") and r["from"].get("id") != PAGE_ID
+                and r.get("created_time", "") > last_page_ts
+            ]
+            if not follow_ups:
+                continue
+            target = max(follow_ups, key=lambda r: r.get("created_time", ""))
+            cta = pick_cta(state)
+            try:
+                text = write_reply(cap, target.get("message", ""), target["from"].get("name", ""), cta)
+            except SweepError as e:
+                print(f"[warn] gemini reply to {target['id']}: {e}")
+                errors += 1
+                continue
+            if DRY_RUN:
+                actions.append(f"REPLY to {target['from'].get('name', '')} on {target['id']}:\n    {text}")
+            else:
+                try:
+                    res = graph("POST", f"{target['id']}/comments", body={"message": text})
+                except SweepError as e:
+                    print(f"[warn] post reply to {target['id']}: {e}")
+                    errors += 1
+                    continue
+                actions.append(f"REPLY to {target['from'].get('name', '')} on {target['id']} (id {res.get('id')}):\n    {text}")
+                cooldown[c["id"]] = datetime.now(timezone.utc).isoformat()
+                registry.append({
+                    "ts": datetime.now(timezone.utc).isoformat(),
+                    "type": "reply", "target": target["id"],
+                    "comment_id": res.get("id"), "text": text,
+                })
+            posted_replies += 1
+            time.sleep(2)
+
     save_json(STATE_FILE, state)
     if not DRY_RUN:
         save_json(REGISTRY_FILE, registry)
