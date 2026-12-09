@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T10:03:30.945226+00:00",
+  "updated_at": "2026-12-09T10:07:33.220678+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -39,7 +39,13 @@
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 2,
-      "user_comments": []
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "I would prioritize banning unnecessary PFAS uses while investing in technologies to destroy the contamination already in our environment. Sc",
+          "created_time": "2026-12-09T09:29:52+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111873949560724",
@@ -50,11 +56,17 @@
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 2,
-      "user_comments": []
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "This discovery is a powerful reminder that science doesn't always move forward through carefully planned experiments; sometimes, its greates",
+          "created_time": "2026-12-09T05:14:53+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111789853560724",
-      "kind": "post",
+      "kind": "reel",
       "created_time": "2026-12-09T01:00:46+0000",
       "permalink": "https://www.facebook.com/reel/1177113758109851/",
       "caption": "Why does eating too fast leave you feeling bloated and heavy?\n\nDigestion actually begins in your mouth, where saliva enzymes start breaking ",
@@ -67,7 +79,7 @@
       "id": "1177113758109851",
       "kind": "reel",
       "created_time": "2026-12-09T01:00:28+0000",
-      "permalink": "/reel/1177113758109851/",
+      "permalink": "https://www.facebook.com/reel/1177113758109851/",
       "caption": "Why does eating too fast leave you feeling bloated and heavy?\n\nDigestion actually begins in your mouth, where saliva enzymes start breaking ",
       "scanned": true,
       "page_first_comment": true,
@@ -76,14 +88,20 @@
     },
     {
       "id": "1546725888520078_122111571207560724",
-      "kind": "post",
+      "kind": "reel",
       "created_time": "2026-12-08T17:15:35+0000",
       "permalink": "https://www.facebook.com/reel/1042554288881068/",
       "caption": "Why does boiling water stay in the pot, while boiling milk ALWAYS overflows? 🥛🔥\n\nWater steam bubbles pop easily at the surface. Milk is pack",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 2,
-      "user_comments": []
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Exactly! 🥛🔥 Milk doesn’t simply boil like water because it contains proteins, fats, sugars, and other solids that change how bubbles behave.",
+          "created_time": "2026-12-08T19:56:05+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111635479560724",
@@ -100,38 +118,56 @@
       "id": "1042554288881068",
       "kind": "reel",
       "created_time": "2026-12-08T15:08:55+0000",
-      "permalink": "/reel/1042554288881068/",
+      "permalink": "https://www.facebook.com/reel/1042554288881068/",
       "caption": "Why does boiling water stay in the pot, while boiling milk ALWAYS overflows? 🥛🔥\n\nWater steam bubbles pop easily at the surface. Milk is pack",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 2,
-      "user_comments": []
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Exactly! 🥛🔥 Milk doesn’t simply boil like water because it contains proteins, fats, sugars, and other solids that change how bubbles behave.",
+          "created_time": "2026-12-08T19:56:05+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111504385560724",
-      "kind": "post",
+      "kind": "reel",
       "created_time": "2026-12-08T13:00:33+0000",
       "permalink": "https://www.facebook.com/reel/1225596329916911/",
       "caption": "Why does popcorn actually pop? 🍿💥\n\nEach kernel traps a tiny drop of water inside a rock-hard hull. At 180°C, that water flashes into steam, ",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 2,
-      "user_comments": []
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Popcorn pops because each kernel contains a small amount of water sealed inside its tough outer hull. When heated to around 180°C, the water",
+          "created_time": "2026-12-08T20:02:36+0000"
+        }
+      ]
     },
     {
       "id": "1225596329916911",
       "kind": "reel",
       "created_time": "2026-12-08T13:00:22+0000",
-      "permalink": "/reel/1225596329916911/",
+      "permalink": "https://www.facebook.com/reel/1225596329916911/",
       "caption": "Why does popcorn actually pop? 🍿💥\n\nEach kernel traps a tiny drop of water inside a rock-hard hull. At 180°C, that water flashes into steam, ",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 2,
-      "user_comments": []
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Popcorn pops because each kernel contains a small amount of water sealed inside its tough outer hull. When heated to around 180°C, the water",
+          "created_time": "2026-12-08T20:02:36+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111254179560724",
-      "kind": "post",
+      "kind": "reel",
       "created_time": "2026-12-08T01:00:17+0000",
       "permalink": "https://www.facebook.com/reel/1525222409509963/",
       "caption": "Why does gargling with warm salt water calm a scratchy throat so fast?\n\nIt isn't magic — it's simple osmosis. Salt water gently pulls excess",
@@ -141,7 +177,7 @@
       "user_comments": [
         {
           "name": "Naa Bbin Dhaami",
-          "message": "",
+          "message": "(no text)",
           "created_time": "2026-12-08T12:33:25+0000"
         }
       ]
@@ -150,7 +186,7 @@
       "id": "1525222409509963",
       "kind": "reel",
       "created_time": "2026-12-08T01:00:04+0000",
-      "permalink": "/reel/1525222409509963/",
+      "permalink": "https://www.facebook.com/reel/1525222409509963/",
       "caption": "Why does gargling with warm salt water calm a scratchy throat so fast?\n\nIt isn't magic — it's simple osmosis. Salt water gently pulls excess",
       "scanned": true,
       "page_first_comment": true,
@@ -158,14 +194,14 @@
       "user_comments": [
         {
           "name": "Naa Bbin Dhaami",
-          "message": "",
+          "message": "(no text)",
           "created_time": "2026-12-08T12:33:25+0000"
         }
       ]
     },
     {
       "id": "1546725888520078_122111209851560724",
-      "kind": "post",
+      "kind": "reel",
       "created_time": "2026-12-07T22:00:34+0000",
       "permalink": "https://www.facebook.com/reel/1541210991235750/",
       "caption": "Does a warm cup of milk at night actually help you fall asleep, or is it just a cozy habit?\n\nMilk contains tryptophan — an amino acid your b",
@@ -178,7 +214,7 @@
       "id": "1541210991235750",
       "kind": "reel",
       "created_time": "2026-12-07T22:00:13+0000",
-      "permalink": "/reel/1541210991235750/",
+      "permalink": "https://www.facebook.com/reel/1541210991235750/",
       "caption": "Does a warm cup of milk at night actually help you fall asleep, or is it just a cozy habit?\n\nMilk contains tryptophan — an amino acid your b",
       "scanned": true,
       "page_first_comment": true,
@@ -189,7 +225,7 @@
       "id": "2383404292454867",
       "kind": "reel",
       "created_time": "2026-12-07T14:40:00+0000",
-      "permalink": "/reel/2383404292454867/",
+      "permalink": "https://www.facebook.com/reel/2383404292454867/",
       "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
       "scanned": true,
       "page_first_comment": true,
@@ -200,7 +236,7 @@
       "id": "1138913115684038",
       "kind": "reel",
       "created_time": "2026-12-07T14:39:02+0000",
-      "permalink": "/reel/1138913115684038/",
+      "permalink": "https://www.facebook.com/reel/1138913115684038/",
       "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
       "scanned": true,
       "page_first_comment": true,
@@ -211,7 +247,7 @@
       "id": "2253269712292217",
       "kind": "reel",
       "created_time": "2026-12-07T14:39:01+0000",
-      "permalink": "/reel/2253269712292217/",
+      "permalink": "https://www.facebook.com/reel/2253269712292217/",
       "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
       "scanned": true,
       "page_first_comment": true,
@@ -222,7 +258,7 @@
       "id": "1688687536129413",
       "kind": "reel",
       "created_time": "2026-12-07T14:38:02+0000",
-      "permalink": "/reel/1688687536129413/",
+      "permalink": "https://www.facebook.com/reel/1688687536129413/",
       "caption": "Why Drinking Tea Right With Meals Blocks Iron Absorption ☕🍽️🧪\n\nTannins and polyphenols in tea & coffee bind to non-heme iron in your meal, l",
       "scanned": true,
       "page_first_comment": true,
@@ -233,7 +269,7 @@
       "id": "1488533233237780",
       "kind": "reel",
       "created_time": "2026-12-07T13:00:30+0000",
-      "permalink": "/reel/1488533233237780/",
+      "permalink": "https://www.facebook.com/reel/1488533233237780/",
       "caption": "Why do so many people swear by warm lemon water first thing in the morning?\n\nAfter eight hours of sleep, your body wakes up mildly dehydrate",
       "scanned": true,
       "page_first_comment": true,
