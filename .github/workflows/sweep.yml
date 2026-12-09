@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "DRY_RUN (1 = report only, 0 = post for real)"
-        required: false
-        default: "1"
+        description: "DRY_RUN (1 = report only, 0 = post for real). Leave empty to use the DRY_RUN repo variable."
 
 permissions:
   contents: write
