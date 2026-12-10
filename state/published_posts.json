@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T20:23:27.018520+00:00",
+  "updated_at": "2026-12-10T20:33:35.083454+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -10,8 +10,14 @@
       "caption": "EINSTEIN JUST BROKE YOUR CHEMISTRY TEXTBOOK\n\nChemists at Brown University found direct experimental proof that relativity — not just electro",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Einstein didn’t just change how we understand space and time; he also changed how we understand chemical bonding. In heavy elements, electro",
+          "created_time": "2026-12-10T20:26:49+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122112544233560724",
