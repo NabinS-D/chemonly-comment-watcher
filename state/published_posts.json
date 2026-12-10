@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-10T17:43:37.283202+00:00",
+  "updated_at": "2026-12-10T17:53:38.882964+00:00",
   "window_days": 7,
   "posts": [
+    {
+      "id": "1546725888520078_122112544233560724",
+      "kind": "post",
+      "created_time": "2026-12-10T17:45:00+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122112544233560724",
+      "caption": "DID LIFE START WITH PROTEIN, NOT RNA?\n\nFor decades, textbooks said RNA came first. Chemists at Stony Brook, LSU, and Berkeley Lab just made ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122112543669560724",
       "kind": "post",
@@ -110,23 +121,6 @@
           "name": "Naa Bbin Dhaami",
           "message": "How long does that actually take to break down a bag?",
           "created_time": "2026-12-09T08:49:45+0000"
-        }
-      ]
-    },
-    {
-      "id": "1546725888520078_122111876037560724",
-      "kind": "post",
-      "created_time": "2026-12-09T06:30:00+0000",
-      "permalink": "https://www.facebook.com/122110396155560724/posts/122111876037560724",
-      "caption": "\"Forever chemicals\" just stopped being forever\n\nPFAS are everywhere. Nonstick pans. Rain jackets. Fast-food wrappers. And yes — in the blood",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 2,
-      "user_comments": [
-        {
-          "name": "(hidden)",
-          "message": "I would prioritize banning unnecessary PFAS uses while investing in technologies to destroy the contamination already in our environment. Sc",
-          "created_time": "2026-12-09T09:29:52+0000"
         }
       ]
     },
