@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-10T19:43:40.984536+00:00",
+  "updated_at": "2026-12-10T19:53:46.021470+00:00",
   "window_days": 7,
   "posts": [
+    {
+      "id": "1546725888520078_122112555933560724",
+      "kind": "post",
+      "created_time": "2026-12-10T19:45:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122112555933560724",
+      "caption": "EINSTEIN JUST BROKE YOUR CHEMISTRY TEXTBOOK\n\nChemists at Brown University found direct experimental proof that relativity — not just electro",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122112544233560724",
       "kind": "post",
@@ -87,8 +98,14 @@
       "caption": "Steel waste could pump fuel, not smoke\n\nTwo of the biggest waste streams on Earth just got a second job.\n\nChemists at Ohio State discovered ",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "This is a promising breakthrough, but the real test is whether it can move from laboratory chemistry to reliable, economical industrial prod",
+          "created_time": "2026-12-10T19:51:48+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122111877975560724",
@@ -104,23 +121,6 @@
           "name": "Naa Bbin Dhaami",
           "message": "(no text)",
           "created_time": "2026-12-09T10:26:00+0000"
-        }
-      ]
-    },
-    {
-      "id": "1546725888520078_122111876955560724",
-      "kind": "post",
-      "created_time": "2026-12-09T08:30:02+0000",
-      "permalink": "https://www.facebook.com/122110396155560724/posts/122111876955560724",
-      "caption": "A bacterium that eats plastic bags, found 20 meters deep\n\nPolyethylene is the plastic of grocery bags and packaging films. It's also one of ",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 2,
-      "user_comments": [
-        {
-          "name": "Naa Bbin Dhaami",
-          "message": "How long does that actually take to break down a bag?",
-          "created_time": "2026-12-09T08:49:45+0000"
         }
       ]
     },
