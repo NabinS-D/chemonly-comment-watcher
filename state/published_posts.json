@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-10T00:53:30.339666+00:00",
+  "updated_at": "2026-12-10T01:03:44.326912+00:00",
   "window_days": 7,
   "posts": [
+    {
+      "id": "1546725888520078_122112323091560724",
+      "kind": "post",
+      "created_time": "2026-12-10T01:00:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122112323091560724",
+      "caption": "Wet hair strands stretch and snap easily against a cotton pillowcase. Dry your hair before bed for stronger strands and a happier scalp!\n\n#H",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122112093099560724",
       "kind": "post",
@@ -137,9 +148,9 @@
       "user_comments": []
     },
     {
-      "id": "1546725888520078_122111504385560724",
+      "id": "1225596329916911",
       "kind": "reel",
-      "created_time": "2026-12-08T13:00:33+0000",
+      "created_time": "2026-12-08T13:00:22+0000",
       "permalink": "https://www.facebook.com/reel/1225596329916911/",
       "caption": "Why does popcorn actually pop? 🍿💥\n\nEach kernel traps a tiny drop of water inside a rock-hard hull. At 180°C, that water flashes into steam, ",
       "scanned": true,
