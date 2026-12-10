@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-10T15:43:27.500791+00:00",
+  "updated_at": "2026-12-10T15:53:46.026027+00:00",
   "window_days": 7,
   "posts": [
+    {
+      "id": "1546725888520078_122112543669560724",
+      "kind": "post",
+      "created_time": "2026-12-10T15:45:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122112543669560724",
+      "caption": "A PAPER BOTTLE THAT HOLDS WATER FOR 28 DAYS\n\nUCL engineers built a bottle from pure paper — no plastic lining, no wax — and it kept water in",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122112542697560724",
       "kind": "post",
@@ -116,28 +127,6 @@
           "name": "(hidden)",
           "message": "I would prioritize banning unnecessary PFAS uses while investing in technologies to destroy the contamination already in our environment. Sc",
           "created_time": "2026-12-09T09:29:52+0000"
-        }
-      ]
-    },
-    {
-      "id": "1546725888520078_122111873949560724",
-      "kind": "post",
-      "created_time": "2026-12-09T04:27:12+0000",
-      "permalink": "https://www.facebook.com/122110396155560724/posts/122111873949560724",
-      "caption": "The molecule that mocked chemists for 60 years\n\nFor 60 years, one molecule refused to exist.\n\nChemists called it oxoborane: a boron atom loc",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 3,
-      "user_comments": [
-        {
-          "name": "A Star Fashion & Sourcing",
-          "message": "Awesome work. Thanks",
-          "created_time": "2026-12-09T15:05:28+0000"
-        },
-        {
-          "name": "(hidden)",
-          "message": "This discovery is a powerful reminder that science doesn't always move forward through carefully planned experiments; sometimes, its greates",
-          "created_time": "2026-12-09T05:14:53+0000"
         }
       ]
     },
