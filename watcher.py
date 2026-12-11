@@ -91,7 +91,8 @@ _ANTI_SLOP_RE = re.compile(
     r"|nature always surprises us"
     r"|thank you so much"
     r"|thanks so much"
-    r"|that is such a fascinating point",
+    r"|that is such a fascinating point"
+    r"|^\s*spot on\b",
     re.IGNORECASE,
 )
 
@@ -247,9 +248,9 @@ things in plain everyday words. 1–2 crisp sentences (max 35–45 words total) 
 0–2 emojis where natural. Share ONE concrete fact, subtle detail, or witty
 anecdote tied directly to the topic — ONLY state science you are 100% sure of;
 never invent numbers. {ANTI_SLOP}
-BANNED AI CLICHÉS: never start with or say "Thank you so much for the love",
-"Thanks for the love", "It is wild that", "Nature always surprises us", "That is
-such a fascinating point", "Spot on", or sound sycophantic/robotic.
+BANNED AI CLICHÉS: vary your openings every single time — never repeat cliché
+openers like empty praise or robotic compliments. Never address someone by a
+guessed first name when Commenter is "a reader".
 Never mention view counts, "viral", or that content is reposted.
 NEVER give medical or health advice; never claim anything cures or treats disease."""
 
