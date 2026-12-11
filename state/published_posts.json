@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-11T12:53:42.860718+00:00",
-  "window_days": 7,
+  "updated_at": "2026-12-11T13:04:18.063882+00:00",
+  "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122113069821560724",
+      "kind": "post",
+      "created_time": "2026-12-11T13:00:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122113069821560724",
+      "caption": "A gentle 10-minute walk after dinner helps your muscles soak up blood sugar naturally and keeps digestion moving smoothly!\n\n#BloodSugar #Wal",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122112565335560724",
       "kind": "post",
@@ -758,10 +769,21 @@
       "created_time": "2026-12-04T11:34:29+0000",
       "permalink": "https://www.facebook.com/reel/2939710409743028/",
       "caption": "Where Does Sugar Go When It Dissolves in Water? 🍬💧 Water molecules slip between sugar crystals and surround each molecule invisibly! Follow ",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Superb",
+          "created_time": "2026-12-05T01:34:32+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Curry stains turn blood red when soap is applied because turmeric, the main yellow pigment in curry, contains a compound called curcumin, wh",
+          "created_time": "2026-12-04T20:17:52+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108844753560724",
@@ -769,10 +791,16 @@
       "created_time": "2026-12-04T10:56:32+0000",
       "permalink": "https://www.facebook.com/reel/29976048332003284/",
       "caption": "Everyday Chemistry Without the Textbook Confusion ⚛️✨ Follow ChemistryOnly for daily bite-sized science breakdowns! #ChemistryOnly #Everyday",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "For sure🔥",
+          "created_time": "2026-12-05T01:30:28+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108731023560724",
@@ -780,10 +808,21 @@
       "created_time": "2026-12-04T08:35:17+0000",
       "permalink": "https://www.facebook.com/reel/2262385367669802/",
       "caption": "How Do Puddles Dry Without Ever Boiling? ☀️💧 Fast-moving surface molecules escape into the air one by one through evaporation! Follow Chemis",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Puddles dry without boiling through a process called evaporation, in which heat from the Sun and surrounding air gives water molecules enoug",
+          "created_time": "2026-12-05T07:48:03+0000"
+        },
+        {
+          "name": "Physicsonly",
+          "message": "🔥",
+          "created_time": "2026-12-05T01:30:47+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108575839560724",
@@ -791,10 +830,21 @@
       "created_time": "2026-12-04T05:34:57+0000",
       "permalink": "https://www.facebook.com/reel/2486083091798839/",
       "caption": "Even a Cup of Tea Is a Chemistry Lab! ☕🔬 A tea strainer uses physical filtration to separate insoluble leaves from dissolved flavor molecule",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "(no text)",
+          "created_time": "2026-12-05T01:31:26+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "A tea strainer separates substances based on the size of their particles, allowing smaller particles, such as liquid tea, to pass through it",
+          "created_time": "2026-12-04T19:52:57+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108450007560724",
@@ -802,10 +852,21 @@
       "created_time": "2026-12-04T02:35:08+0000",
       "permalink": "https://www.facebook.com/reel/3388917347947804/",
       "caption": "Why Does Baking Soda + Vinegar Feel Cold While Fizzing? 🫧❄️ It's an endothermic acid-base reaction that absorbs heat as it releases CO₂! Fol",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 4,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "It's great presentation",
+          "created_time": "2026-12-05T01:32:11+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Baking soda and vinegar erupt instantly because they undergo a chemical reaction when mixed together. Baking soda (sodium bicarbonate) react",
+          "created_time": "2026-12-04T19:44:57+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108362785560724",
@@ -813,10 +874,16 @@
       "created_time": "2026-12-03T23:34:44+0000",
       "permalink": "https://www.facebook.com/reel/1163417949570772/",
       "caption": "Melting Ice vs Frying an Egg: Physical vs Chemical Change! 🧊🍳 Ice can freeze back, but denatured egg proteins are changed forever! Follow Ch",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Great information!",
+          "created_time": "2026-12-05T01:33:06+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108251047560724",
@@ -824,10 +891,16 @@
       "created_time": "2026-12-03T20:34:38+0000",
       "permalink": "https://www.facebook.com/reel/1204974992195221/",
       "caption": "Why Do Huge Steel Ships Float While Tiny Pebbles Sink? 🚢🪨 It's all about average density and displaced water volume! Follow ChemistryOnly fo",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 4,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Superb concept",
+          "created_time": "2026-12-05T01:33:32+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122108095569560724",
@@ -835,10 +908,21 @@
       "created_time": "2026-12-03T17:34:54+0000",
       "permalink": "https://www.facebook.com/reel/2800412003686113/",
       "caption": "Everyday Chemistry Made Visual & Simple! ⚛️✨ Follow ChemistryOnly for daily science breakdowns you can actually picture! #ChemistryOnly #Eve",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 4,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Tea Lovers!",
+          "created_time": "2026-12-05T01:34:03+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Sugar goes directly into the tea, where it dissolves and spreads throughout the liquid, making the tea taste sweeter. When added to hot tea,",
+          "created_time": "2026-12-03T19:41:26+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122107955433560724",
@@ -846,10 +930,21 @@
       "created_time": "2026-12-03T14:34:56+0000",
       "permalink": "https://www.facebook.com/reel/1861028255414971/",
       "caption": "School told you there are 3 states of matter. Solid, liquid, gas. Simple, neat, and easy to memorize for a Friday quiz.\n\nExcept the universe",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 4,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Wow",
+          "created_time": "2026-12-05T01:29:46+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "We were traditionally taught three states of matter—solid, liquid, and gas—but science reveals a much more fascinating reality! From the ele",
+          "created_time": "2026-12-03T18:39:35+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122107909995560724",
@@ -857,10 +952,26 @@
       "created_time": "2026-12-03T13:37:58+0000",
       "permalink": "https://www.facebook.com/122110396155560724/posts/122107909995560724",
       "caption": "Hi everyone, I'm starting ChemistryOnly to share short, simple reels that break down chemistry concepts without the textbook confusion. My v",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 5,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Congratulations 👏👏👏",
+          "created_time": "2026-12-06T08:47:33+0000"
+        },
+        {
+          "name": "Physicsonly",
+          "message": "😊",
+          "created_time": "2026-12-05T01:38:11+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "This is a fantastic initiative! Chemistry becomes much more interesting when complex concepts are explained in simple, relatable ways that c",
+          "created_time": "2026-12-11T09:44:53+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_1156567900293031",
@@ -868,9 +979,9 @@
       "created_time": "2026-12-03T13:25:04+0000",
       "permalink": "https://www.facebook.com/122110396155560724/posts/1156567900293031?substory_index=1156567900293031",
       "caption": "Introducing ChemistryOnly! 🧪✨Where reactions tell the story. No watered-down science, no boring textbook lectures — just the raw, beautiful,",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -879,9 +990,9 @@
       "created_time": "2026-12-03T13:23:08+0000",
       "permalink": "https://www.facebook.com/122110396155560724/posts/1167389712817389?substory_index=1167389712817389",
       "caption": "",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
       "user_comments": []
     }
   ]
