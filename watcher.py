@@ -42,7 +42,7 @@ DRY_RUN = os.environ.get("DRY_RUN", "1") == "1"
 WINDOW_DAYS = 7
 MAX_FIRST_COMMENTS = 3
 MAX_REPLIES = 8
-MAX_REPLIES_PER_THREAD = 2
+MAX_REPLIES_PER_THREAD = 1
 REPLY_COOLDOWN_HOURS = 6
 # Hidden-author comments: Facebook omits `from` on comments under privacy or
 # integrity holds while keeping the text readable. Reply only to substantive,
