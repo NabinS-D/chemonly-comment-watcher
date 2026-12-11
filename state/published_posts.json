@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-11T06:14:05.407694+00:00",
+  "updated_at": "2026-12-11T06:24:04.476297+00:00",
   "window_days": 7,
   "posts": [
+    {
+      "id": "1546725888520078_122112561903560724",
+      "kind": "post",
+      "created_time": "2026-12-11T06:15:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122112561903560724",
+      "caption": "VANILLA JUST BECAME A WATER FILTER\n\nResearchers at the University of Dayton replaced synthetic binders in water-treatment gels with vanillin",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122112560541560724",
       "kind": "post",
