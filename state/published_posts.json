@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:03:31.472799+00:00",
+  "updated_at": "2026-12-11T04:05:31.142403+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -125,9 +125,87 @@
       ]
     },
     {
-      "id": "1177113758109851",
+      "id": "1546725888520078_122111877975560724",
+      "kind": "post",
+      "created_time": "2026-12-09T09:30:00+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111877975560724",
+      "caption": "Your next phone battery might be made of sand\n\nSilicon can hold about 10 times more lithium than the graphite inside your current battery. O",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Naa Bbin Dhaami",
+          "message": "(no text)",
+          "created_time": "2026-12-09T10:26:00+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122111876955560724",
+      "kind": "post",
+      "created_time": "2026-12-09T08:30:02+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111876955560724",
+      "caption": "A bacterium that eats plastic bags, found 20 meters deep\n\nPolyethylene is the plastic of grocery bags and packaging films. It's also one of ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "This discovery is both exciting and cautiously concerning because it suggests that nature may offer a biological solution to one of our toug",
+          "created_time": "2026-12-10T19:59:49+0000"
+        },
+        {
+          "name": "Naa Bbin Dhaami",
+          "message": "How long does that actually take to break down a bag?",
+          "created_time": "2026-12-09T08:49:45+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122111876037560724",
+      "kind": "post",
+      "created_time": "2026-12-09T06:30:00+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111876037560724",
+      "caption": "\"Forever chemicals\" just stopped being forever\n\nPFAS are everywhere. Nonstick pans. Rain jackets. Fast-food wrappers. And yes — in the blood",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "I would prioritize banning unnecessary PFAS uses while investing in technologies to destroy the contamination already in our environment. Sc",
+          "created_time": "2026-12-09T09:29:52+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122111873949560724",
+      "kind": "post",
+      "created_time": "2026-12-09T04:27:12+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111873949560724",
+      "caption": "The molecule that mocked chemists for 60 years\n\nFor 60 years, one molecule refused to exist.\n\nChemists called it oxoborane: a boron atom loc",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "A Star Fashion & Sourcing",
+          "message": "Awesome work. Thanks",
+          "created_time": "2026-12-09T15:05:28+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "This discovery is a powerful reminder that science doesn't always move forward through carefully planned experiments; sometimes, its greates",
+          "created_time": "2026-12-09T05:14:53+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122111789853560724",
       "kind": "reel",
-      "created_time": "2026-12-09T01:00:28+0000",
+      "created_time": "2026-12-09T01:00:46+0000",
       "permalink": "https://www.facebook.com/reel/1177113758109851/",
       "caption": "Why does eating too fast leave you feeling bloated and heavy?\n\nDigestion actually begins in your mouth, where saliva enzymes start breaking ",
       "scanned": true,
@@ -136,9 +214,9 @@
       "user_comments": []
     },
     {
-      "id": "1042554288881068",
+      "id": "1546725888520078_122111571207560724",
       "kind": "reel",
-      "created_time": "2026-12-08T15:08:55+0000",
+      "created_time": "2026-12-08T17:15:35+0000",
       "permalink": "https://www.facebook.com/reel/1042554288881068/",
       "caption": "Why does boiling water stay in the pot, while boiling milk ALWAYS overflows? 🥛🔥\n\nWater steam bubbles pop easily at the surface. Milk is pack",
       "scanned": true,
@@ -153,9 +231,20 @@
       ]
     },
     {
-      "id": "1225596329916911",
+      "id": "1546725888520078_122111635479560724",
+      "kind": "post",
+      "created_time": "2026-12-08T17:00:22+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111635479560724",
+      "caption": "Melting Butter vs Toasting Bread — Which Built New Molecules? 🧈🍞🧪\n\nChill melted butter and it snaps right back to a stick (Physical Change —",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122111504385560724",
       "kind": "reel",
-      "created_time": "2026-12-08T13:00:22+0000",
+      "created_time": "2026-12-08T13:00:33+0000",
       "permalink": "https://www.facebook.com/reel/1225596329916911/",
       "caption": "Why does popcorn actually pop? 🍿💥\n\nEach kernel traps a tiny drop of water inside a rock-hard hull. At 180°C, that water flashes into steam, ",
       "scanned": true,
@@ -170,9 +259,9 @@
       ]
     },
     {
-      "id": "1525222409509963",
+      "id": "1546725888520078_122111254179560724",
       "kind": "reel",
-      "created_time": "2026-12-08T01:00:04+0000",
+      "created_time": "2026-12-08T01:00:17+0000",
       "permalink": "https://www.facebook.com/reel/1525222409509963/",
       "caption": "Why does gargling with warm salt water calm a scratchy throat so fast?\n\nIt isn't magic — it's simple osmosis. Salt water gently pulls excess",
       "scanned": true,
@@ -187,9 +276,9 @@
       ]
     },
     {
-      "id": "1541210991235750",
+      "id": "1546725888520078_122111209851560724",
       "kind": "reel",
-      "created_time": "2026-12-07T22:00:13+0000",
+      "created_time": "2026-12-07T22:00:34+0000",
       "permalink": "https://www.facebook.com/reel/1541210991235750/",
       "caption": "Does a warm cup of milk at night actually help you fall asleep, or is it just a cozy habit?\n\nMilk contains tryptophan — an amino acid your b",
       "scanned": true,
@@ -198,9 +287,20 @@
       "user_comments": []
     },
     {
-      "id": "2383404292454867",
+      "id": "1546725888520078_122111086395560724",
+      "kind": "post",
+      "created_time": "2026-12-07T17:00:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122111086395560724",
+      "caption": "Soap + 20 seconds of scrubbing matters way more than water temperature — because soap lifts germs right off your skin in warm or cool water!",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122111013381560724",
       "kind": "reel",
-      "created_time": "2026-12-07T14:40:00+0000",
+      "created_time": "2026-12-07T14:40:09+0000",
       "permalink": "https://www.facebook.com/reel/2383404292454867/",
       "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
       "scanned": true,
@@ -209,20 +309,9 @@
       "user_comments": []
     },
     {
-      "id": "1138913115684038",
+      "id": "1546725888520078_122111012751560724",
       "kind": "reel",
-      "created_time": "2026-12-07T14:39:02+0000",
-      "permalink": "https://www.facebook.com/reel/1138913115684038/",
-      "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
-    },
-    {
-      "id": "2253269712292217",
-      "kind": "reel",
-      "created_time": "2026-12-07T14:39:01+0000",
+      "created_time": "2026-12-07T14:39:19+0000",
       "permalink": "https://www.facebook.com/reel/2253269712292217/",
       "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
       "scanned": true,
@@ -231,9 +320,20 @@
       "user_comments": []
     },
     {
-      "id": "1688687536129413",
+      "id": "1546725888520078_122111012685560724",
       "kind": "reel",
-      "created_time": "2026-12-07T14:38:02+0000",
+      "created_time": "2026-12-07T14:39:10+0000",
+      "permalink": "https://www.facebook.com/reel/1138913115684038/",
+      "caption": "Everyday Chemistry Without the Textbook Confusion! ⚛️✨\n\nFollow ChemistryOnly for daily visual breakdowns of the molecules, bonds, and reacti",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122111012073560724",
+      "kind": "reel",
+      "created_time": "2026-12-07T14:38:12+0000",
       "permalink": "https://www.facebook.com/reel/1688687536129413/",
       "caption": "Why Drinking Tea Right With Meals Blocks Iron Absorption ☕🍽️🧪\n\nTannins and polyphenols in tea & coffee bind to non-heme iron in your meal, l",
       "scanned": true,
@@ -242,14 +342,530 @@
       "user_comments": []
     },
     {
-      "id": "1488533233237780",
+      "id": "1546725888520078_122110967499560724",
       "kind": "reel",
-      "created_time": "2026-12-07T13:00:30+0000",
+      "created_time": "2026-12-07T13:00:39+0000",
       "permalink": "https://www.facebook.com/reel/1488533233237780/",
       "caption": "Why do so many people swear by warm lemon water first thing in the morning?\n\nAfter eight hours of sleep, your body wakes up mildly dehydrate",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110958211560724",
+      "kind": "post",
+      "created_time": "2026-12-07T12:39:15+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122110958211560724",
+      "caption": "Tired of permanently orange stained plastic lunchboxes after curry or tomato sauce?\n\nSave these two zero-scrub tricks (paper-towel shake + 1",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110686963560724",
+      "kind": "post",
+      "created_time": "2026-12-07T02:30:43+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122110686963560724",
+      "caption": "With Physicsonly – I just got recognized as one of their top fans! 🎉",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110660839560724",
+      "kind": "post",
+      "created_time": "2026-12-07T01:00:01+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122110660839560724",
+      "caption": "Snap Two Identical Glowsticks: Hot Water vs Freezer — Which Lasts Longer? 💡🧪In hot water (60°C), dye and peroxide molecules sprint violently",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110621119560724",
+      "kind": "reel",
+      "created_time": "2026-12-06T22:00:18+0000",
+      "permalink": "https://www.facebook.com/reel/1172784075607813/",
+      "caption": "Why do fresh tomatoes lose their sweet smell the moment you put them in the fridge?\n\nCold air below 10°C shuts down the aroma enzymes that g",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110510833560724",
+      "kind": "reel",
+      "created_time": "2026-12-06T17:01:02+0000",
+      "permalink": "https://www.facebook.com/reel/1638484111654950/",
+      "caption": "Why should you NEVER drop a wet phone into a bowl of uncooked rice?\n\nUncooked rice actually absorbs moisture slower than open air and leaves",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110424241560724",
+      "kind": "post",
+      "created_time": "2026-12-06T14:06:36+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122110424241560724",
+      "caption": "Mind-Bend Debate: Wood vs Plastic Cutting Board — Which Actually Traps More Bacteria? 🪵🔪\n\nOn day one, plastic looks smooth and spotless. Aft",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110389945560724",
+      "kind": "reel",
+      "created_time": "2026-12-06T13:00:23+0000",
+      "permalink": "https://www.facebook.com/reel/1686661946524414/",
+      "caption": "Why has rice water been used for centuries to make hair feel smoother and stronger?\n\nWhen rice soaks, it releases inositol — a natural carbo",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Rice water can help make hair appear stronger, smoother, and healthier because it contains amino acids, vitamins, minerals, and starch that ",
+          "created_time": "2026-12-06T19:57:18+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122110324515560724",
+      "kind": "reel",
+      "created_time": "2026-12-06T10:10:02+0000",
+      "permalink": "https://www.facebook.com/reel/1151883424058606/",
+      "caption": "Morning Sunlight vs Checking Your Phone First ☀️📱\n\nStepping into natural morning sunlight triggers your circadian clock and cortisol awakeni",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Morning sunlight is like a natural reset button for your brain! Exposure to natural light early in the day helps regulate your circadian rhy",
+          "created_time": "2026-12-07T02:46:20+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122110282587560724",
+      "kind": "reel",
+      "created_time": "2026-12-06T08:34:28+0000",
+      "permalink": "https://www.facebook.com/reel/1466102621715598/",
+      "caption": "Why Does Helium Make Your Voice Sound Like a Cartoon? 🎈💨 Helium never squeezes your vocal cords! Sound travels nearly 3x faster through ultr",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Helium is less dense, and of course it touches the vocal chords, that's  why they vibrate at a higher frequency.",
+          "created_time": "2026-12-06T22:56:33+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Helium doesn’t change or squeeze your vocal cords; it changes how sound resonates inside your vocal tract! Because helium is much lighter th",
+          "created_time": "2026-12-06T10:27:55+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122110205223560724",
+      "kind": "post",
+      "created_time": "2026-12-06T05:34:02+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122110205223560724",
+      "caption": "4 Weird Rules Plain Water Breaks Every Day 💧🧪Oxygen + 2 Hydrogens look tiny on paper — yet water breaks nearly every standard chemistry tren",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110140129560724",
+      "kind": "post",
+      "created_time": "2026-12-06T02:34:03+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122110140129560724",
+      "caption": "Wait... Can Boiling Hot Water Freeze Faster Than Ice-Cold Water? 🔥❄️Meet the Mpemba Effect! In Beaker A (90°C), fast molecules evaporate mas",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110095003560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T23:34:47+0000",
+      "permalink": "https://www.facebook.com/reel/1104368515916417/",
+      "caption": "What Actually Moves Inside Your Phone Battery? 🔋⚡ Your battery never runs out of electrons — Li+ ions just shuttle between electrodes every ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122110045347560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T20:34:53+0000",
+      "permalink": "https://www.facebook.com/reel/1780765636361315/",
+      "caption": "How Do Fireworks Get Their Brilliant Colors? 🎆✨ Every color is a chemical signature through flame emission — strontium burns red, barium gre",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Chemists create the beautiful colors of fireworks through a process called flame emission, in which different metal salts produce different ",
+          "created_time": "2026-12-05T21:54:39+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109950457560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T17:35:16+0000",
+      "permalink": "https://www.facebook.com/reel/1589576346541597/",
+      "caption": "How Does an Instant Cold Pack Freeze in Seconds? 🧊⚡ Dissolving ammonium nitrate pulls heat OUT of everything around it — an endothermic reac",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122109871575560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T14:34:29+0000",
+      "permalink": "https://www.facebook.com/reel/1669108591404674/",
+      "caption": "Why Does Open Soda Go Flat So Fast? 🥤🫧 Sealed bottles trap CO₂ gas under pressure — once opened, Henry's Law lets the gas escape! Follow Che",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Sealed soda stays fizzy for months because the airtight bottle traps carbon dioxide (CO₂) under pressure, keeping the gas dissolved in the l",
+          "created_time": "2026-12-05T18:54:20+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109784467560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T11:35:06+0000",
+      "permalink": "https://www.facebook.com/reel/1922065825673039/",
+      "caption": "Why Does Solid Ice Float on Liquid Water? 🧊💧 Hydrogen bonds lock frozen water into an open hexagonal cage that is 9% less dense than liquid ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122109704403560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T08:34:38+0000",
+      "permalink": "https://www.facebook.com/reel/1905673007520403/",
+      "caption": "How Does Soap Actually Erase Stubborn Grease? 🧼🫧 Soap molecules form tiny micelles — one end grabs oil while the other loves water, rinsing ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Grease fears even one drop of soup because it can mix with the grease, create stains, and ruin its clean, shiny appearance. Even a tiny drop",
+          "created_time": "2026-12-06T01:07:59+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109637917560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T05:34:52+0000",
+      "permalink": "https://www.facebook.com/reel/1469392808495165/",
+      "caption": "How Plain Water Tears Hard Salt Crystals Apart 🧂💧 Polar water molecules surround every Na⁺ and Cl⁻ ion, pulling the crystal lattice apart! F",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122109559275560724",
+      "kind": "reel",
+      "created_time": "2026-12-05T02:35:08+0000",
+      "permalink": "https://www.facebook.com/reel/1936498437330400/",
+      "caption": "Why Do Onions Make You Cry? 🧅😭 Cutting an onion releases syn-propanethial-S-oxide gas, which turns into mild sulfuric acid on your eyes! Fol",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122109474663560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T23:34:39+0000",
+      "permalink": "https://www.facebook.com/reel/1044757158670435/",
+      "caption": "Where Does a Burning Candle Actually Go? 🕯️💨 It doesn't vanish — wax reacts with oxygen to turn into invisible CO₂ gas and water vapor! Foll",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "(no text)",
+          "created_time": "2026-12-05T01:36:25+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109359589560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T20:35:04+0000",
+      "permalink": "https://www.facebook.com/reel/1482073040756915/",
+      "caption": "Atoms Are 99.9999999% Empty Space! ⚛️🤯 If an atom were a football stadium, its nucleus would be a tiny marble at the center! Follow Chemistr",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Superb info!",
+          "created_time": "2026-12-05T01:36:11+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109240651560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T17:35:14+0000",
+      "permalink": "https://www.facebook.com/reel/2197807471121702/",
+      "caption": "Why Does Blowing Put Out a Candle, Yet Fan a Campfire? 🔥💨 A candle loses heat below ignition temperature, while a campfire gets fresh oxygen",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Oh my god!",
+          "created_time": "2026-12-05T01:35:51+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109046635560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T14:34:53+0000",
+      "permalink": "https://www.facebook.com/reel/3039099869788833/",
+      "caption": "Why Do Bikes Near the Ocean Rust So Much Faster? 🚲🌊 Saltwater acts as a super-highway for electrons, accelerating iron oxidation! Follow Che",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "🌶️",
+          "created_time": "2026-12-05T01:35:20+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Cold chili salsa feels like real-life fire because its intense heat hits your tongue and activates the same pain receptors that respond to a",
+          "created_time": "2026-12-04T20:24:42+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122109046413560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T14:34:41+0000",
+      "permalink": "https://www.facebook.com/reel/1685022959946380/",
+      "caption": "Why Does Yellow Turmeric Turn Deep Red With Soap? 🟡🔴 Turmeric is a natural pH indicator — alkaline soap shifts its molecular structure! Foll",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Great to know this fact!",
+          "created_time": "2026-12-05T01:34:57+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Bikes rust much faster by the sea because salty air contains tiny salt particles and high moisture levels that accelerate the corrosion of m",
+          "created_time": "2026-12-04T20:00:44+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122108875581560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T11:34:29+0000",
+      "permalink": "https://www.facebook.com/reel/2939710409743028/",
+      "caption": "Where Does Sugar Go When It Dissolves in Water? 🍬💧 Water molecules slip between sugar crystals and surround each molecule invisibly! Follow ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "Superb",
+          "created_time": "2026-12-05T01:34:32+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "Curry stains turn blood red when soap is applied because turmeric, the main yellow pigment in curry, contains a compound called curcumin, wh",
+          "created_time": "2026-12-04T20:17:52+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122108844753560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T10:56:32+0000",
+      "permalink": "https://www.facebook.com/reel/29976048332003284/",
+      "caption": "Everyday Chemistry Without the Textbook Confusion ⚛️✨ Follow ChemistryOnly for daily bite-sized science breakdowns! #ChemistryOnly #Everyday",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "For sure🔥",
+          "created_time": "2026-12-05T01:30:28+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122108731023560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T08:35:17+0000",
+      "permalink": "https://www.facebook.com/reel/2262385367669802/",
+      "caption": "How Do Puddles Dry Without Ever Boiling? ☀️💧 Fast-moving surface molecules escape into the air one by one through evaporation! Follow Chemis",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "Puddles dry without boiling through a process called evaporation, in which heat from the Sun and surrounding air gives water molecules enoug",
+          "created_time": "2026-12-05T07:48:03+0000"
+        },
+        {
+          "name": "Physicsonly",
+          "message": "🔥",
+          "created_time": "2026-12-05T01:30:47+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122108575839560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T05:34:57+0000",
+      "permalink": "https://www.facebook.com/reel/2486083091798839/",
+      "caption": "Even a Cup of Tea Is a Chemistry Lab! ☕🔬 A tea strainer uses physical filtration to separate insoluble leaves from dissolved flavor molecule",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 3,
+      "user_comments": [
+        {
+          "name": "Physicsonly",
+          "message": "(no text)",
+          "created_time": "2026-12-05T01:31:26+0000"
+        },
+        {
+          "name": "(hidden)",
+          "message": "A tea strainer separates substances based on the size of their particles, allowing smaller particles, such as liquid tea, to pass through it",
+          "created_time": "2026-12-04T19:52:57+0000"
+        }
+      ]
+    },
+    {
+      "id": "1546725888520078_122108450007560724",
+      "kind": "reel",
+      "created_time": "2026-12-04T02:35:08+0000",
+      "permalink": "https://www.facebook.com/reel/3388917347947804/",
+      "caption": "Why Does Baking Soda + Vinegar Feel Cold While Fizzing? 🫧❄️ It's an endothermic acid-base reaction that absorbs heat as it releases CO₂! Fol",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122108362785560724",
+      "kind": "reel",
+      "created_time": "2026-12-03T23:34:44+0000",
+      "permalink": "https://www.facebook.com/reel/1163417949570772/",
+      "caption": "Melting Ice vs Frying an Egg: Physical vs Chemical Change! 🧊🍳 Ice can freeze back, but denatured egg proteins are changed forever! Follow Ch",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122108251047560724",
+      "kind": "reel",
+      "created_time": "2026-12-03T20:34:38+0000",
+      "permalink": "https://www.facebook.com/reel/1204974992195221/",
+      "caption": "Why Do Huge Steel Ships Float While Tiny Pebbles Sink? 🚢🪨 It's all about average density and displaced water volume! Follow ChemistryOnly fo",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122108095569560724",
+      "kind": "reel",
+      "created_time": "2026-12-03T17:34:54+0000",
+      "permalink": "https://www.facebook.com/reel/2800412003686113/",
+      "caption": "Everyday Chemistry Made Visual & Simple! ⚛️✨ Follow ChemistryOnly for daily science breakdowns you can actually picture! #ChemistryOnly #Eve",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122107955433560724",
+      "kind": "reel",
+      "created_time": "2026-12-03T14:34:56+0000",
+      "permalink": "https://www.facebook.com/reel/1861028255414971/",
+      "caption": "School told you there are 3 states of matter. Solid, liquid, gas. Simple, neat, and easy to memorize for a Friday quiz.\n\nExcept the universe",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_122107909995560724",
+      "kind": "post",
+      "created_time": "2026-12-03T13:37:58+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/122107909995560724",
+      "caption": "Hi everyone, I'm starting ChemistryOnly to share short, simple reels that break down chemistry concepts without the textbook confusion. My v",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_1156567900293031",
+      "kind": "post",
+      "created_time": "2026-12-03T13:25:04+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/1156567900293031?substory_index=1156567900293031",
+      "caption": "Introducing ChemistryOnly! 🧪✨Where reactions tell the story. No watered-down science, no boring textbook lectures — just the raw, beautiful,",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1546725888520078_1167389712817389",
+      "kind": "post",
+      "created_time": "2026-12-03T13:23:08+0000",
+      "permalink": "https://www.facebook.com/122110396155560724/posts/1167389712817389?substory_index=1167389712817389",
+      "caption": "",
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     }
   ]
