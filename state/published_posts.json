@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T11:34:02.724167+00:00",
+  "updated_at": "2026-12-11T11:43:37.873441+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -747,21 +747,10 @@
       "created_time": "2026-12-04T11:34:29+0000",
       "permalink": "https://www.facebook.com/reel/2939710409743028/",
       "caption": "Where Does Sugar Go When It Dissolves in Water? 🍬💧 Water molecules slip between sugar crystals and surround each molecule invisibly! Follow ",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 3,
-      "user_comments": [
-        {
-          "name": "Physicsonly",
-          "message": "Superb",
-          "created_time": "2026-12-05T01:34:32+0000"
-        },
-        {
-          "name": "(hidden)",
-          "message": "Curry stains turn blood red when soap is applied because turmeric, the main yellow pigment in curry, contains a compound called curcumin, wh",
-          "created_time": "2026-12-04T20:17:52+0000"
-        }
-      ]
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
     },
     {
       "id": "1546725888520078_122108844753560724",
