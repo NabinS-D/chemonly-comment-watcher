@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T08:33:41.835958+00:00",
+  "updated_at": "2026-12-11T08:43:48.155005+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -775,21 +775,10 @@
       "created_time": "2026-12-04T08:35:17+0000",
       "permalink": "https://www.facebook.com/reel/2262385367669802/",
       "caption": "How Do Puddles Dry Without Ever Boiling? ☀️💧 Fast-moving surface molecules escape into the air one by one through evaporation! Follow Chemis",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 3,
-      "user_comments": [
-        {
-          "name": "(hidden)",
-          "message": "Puddles dry without boiling through a process called evaporation, in which heat from the Sun and surrounding air gives water molecules enoug",
-          "created_time": "2026-12-05T07:48:03+0000"
-        },
-        {
-          "name": "Physicsonly",
-          "message": "🔥",
-          "created_time": "2026-12-05T01:30:47+0000"
-        }
-      ]
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
     },
     {
       "id": "1546725888520078_122108575839560724",
