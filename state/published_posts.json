@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T05:33:41.502386+00:00",
+  "updated_at": "2026-12-11T05:43:59.426431+00:00",
   "window_days": 7,
   "posts": [
     {
@@ -775,21 +775,10 @@
       "created_time": "2026-12-04T05:34:57+0000",
       "permalink": "https://www.facebook.com/reel/2486083091798839/",
       "caption": "Even a Cup of Tea Is a Chemistry Lab! ☕🔬 A tea strainer uses physical filtration to separate insoluble leaves from dissolved flavor molecule",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 3,
-      "user_comments": [
-        {
-          "name": "Physicsonly",
-          "message": "(no text)",
-          "created_time": "2026-12-05T01:31:26+0000"
-        },
-        {
-          "name": "(hidden)",
-          "message": "A tea strainer separates substances based on the size of their particles, allowing smaller particles, such as liquid tea, to pass through it",
-          "created_time": "2026-12-04T19:52:57+0000"
-        }
-      ]
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
     },
     {
       "id": "1546725888520078_122108450007560724",
