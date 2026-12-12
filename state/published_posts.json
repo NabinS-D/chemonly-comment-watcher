@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:53:43.351484+00:00",
+  "updated_at": "2026-12-12T18:03:46.616671+00:00",
   "window_days": 30,
   "posts": [
     {
@@ -575,12 +575,17 @@
       "caption": "How Do Fireworks Get Their Brilliant Colors? 🎆✨ Every color is a chemical signature through flame emission — strontium burns red, barium gre",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 2,
+      "top_level_comments": 3,
       "user_comments": [
         {
           "name": "(hidden)",
           "message": "Chemists create the beautiful colors of fireworks through a process called flame emission, in which different metal salts produce different ",
           "created_time": "2026-12-05T21:54:39+0000"
+        },
+        {
+          "name": "Renu Tamoli",
+          "message": "Awesome ‼️",
+          "created_time": "2026-12-12T18:02:33+0000"
         }
       ]
     },
