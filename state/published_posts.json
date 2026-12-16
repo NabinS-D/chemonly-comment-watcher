@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:04:02.468264+00:00",
+  "updated_at": "2026-12-16T01:13:55.186318+00:00",
   "window_days": 30,
   "posts": [
     {
@@ -10,7 +10,7 @@
       "caption": "",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
