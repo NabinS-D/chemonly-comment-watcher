@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T02:23:40.909224+00:00",
+  "updated_at": "2026-12-18T02:33:50.432335+00:00",
   "window_days": 30,
   "posts": [
     {
@@ -10,8 +10,14 @@
       "caption": "Why does rinse water turn cloudy white when you wash rice?\nMilling leaves loose surface starch on every grain that suspends in water—washing",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
+      "top_level_comments": 2,
+      "user_comments": [
+        {
+          "name": "(hidden)",
+          "message": "I always rinse my rice because that cloudy white water is actually a suspension of loose surface starch released during milling and handling",
+          "created_time": "2026-12-18T02:30:13+0000"
+        }
+      ]
     },
     {
       "id": "1546725888520078_122115408189560724",
