@@ -3,20 +3,27 @@
 
 Sweeps the ChemistryOnly Facebook Page every 10 minutes (GitHub Actions cron +
 cron-job.org dispatch) and:
-1. Adds 1 smart, humorous fun-fact/anecdote first-comment on any new post,
+1. Adds 1 lively, human, fun-fact/anecdote first-comment on any new post,
    video, or reel that does not yet have a Page comment.
-2. Replies to top-level user comments in a natural, knowledgeable, human voice.
+2. Replies to user comments in an authentic, exciting, engaging human voice
+   with natural emojis — grounded in BOTH the commenter's exact words AND the
+   full main post context.
 3. Supports up to 2 Page replies per user thread (initial reply + 1 final
    follow-up if the user replies back in that thread), then stops forever.
 
-State is persisted by committing the state/ directory back to the repo after
-each run.
+State is persisted by committing state/ back to the repo ONLY when actions
+occur (or once every 24h for the dashboard heartbeat), avoiding empty commit spam.
 
 Environment:
-    FB_PAGE_TOKEN   (required) Page access token
-    FB_PAGE_ID      (optional) defaults to 1546725888520078
-    GEMINI_API_KEY  (required unless DRY_RUN=1 and no comments needed)
-    DRY_RUN         "1" = report only, never POST to Facebook (default "1")
+    FB_PAGE_TOKEN                (required) Page access token
+    FB_PAGE_ID                   (optional) defaults to 1546725888520078
+    FB_GRAPH_VERSION             (optional) defaults to v27.0
+    GEMINI_API_KEY               (required unless DRY_RUN=1 and no comments needed)
+    GEMINI_MODEL                 (optional) defaults to gemini-3.5-flash-lite
+    GEMINI_FALLBACK_MODEL        (optional) defaults to gemini-2.5-flash
+    DRY_RUN                      "1" = report only, never POST to Facebook (default "1")
+    IGNORE_USER_IDS              (optional) comma-separated FB user/page IDs to ignore
+    MAX_REPLIES_PER_USER_PER_DAY (optional) defaults to 3
 """
 
 import json
@@ -31,17 +38,25 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-GRAPH = "https://graph.facebook.com/v27.0"
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-GEMINI_URL = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    f"{GEMINI_MODEL}:generateContent"
-)
+FB_GRAPH_VERSION = os.environ.get("FB_GRAPH_VERSION", "v27.0").strip() or "v27.0"
+GRAPH = f"https://graph.facebook.com/{FB_GRAPH_VERSION}"
+
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+GEMINI_FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+
+
+def _gemini_url(model: str) -> str:
+    return f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
 
 PAGE_ID = os.environ.get("FB_PAGE_ID", "1546725888520078")
 TOKEN = os.environ.get("FB_PAGE_TOKEN", "")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 DRY_RUN = os.environ.get("DRY_RUN", "1") == "1"
+IGNORE_USER_IDS = {
+    x.strip() for x in os.environ.get("IGNORE_USER_IDS", "").split(",") if x.strip()
+}
+MAX_REPLIES_PER_USER_PER_DAY = int(os.environ.get("MAX_REPLIES_PER_USER_PER_DAY", "3") or "3")
 
 WINDOW_DAYS = 30
 MAX_FIRST_COMMENTS = 5
@@ -51,14 +66,22 @@ MAX_PAGES = 4
 POSTS_PAGE_LIMIT = 25
 COMMENTS_PAGE_LIMIT = 50
 MAX_REPLIED_MEMORY = 2000
+MAX_REGISTRY_ENTRIES = 1000
+DASHBOARD_HEARTBEAT_HOURS = 24
+
 # Hidden-author comments: Facebook omits `from` on comments under privacy or
-# integrity holds while keeping the text readable. Reply to link-free comments
-# that contain actual words so short real questions aren't silently dropped.
+# integrity holds while keeping the text readable.
 HIDDEN_MIN_CHARS = 4
-_HAS_URL = re.compile(r"https?://|www\.", re.IGNORECASE)
+_HAS_URL = re.compile(
+    r"https?://|www\.|\b\w+\.(com|net|org|io|co|xyz|info|biz)/|\bt\.me/|\bwa\.me/",
+    re.IGNORECASE,
+)
 REQUEST_TIMEOUT = 25
+GRAPH_RETRIES = 3
 GEMINI_RETRIES = 3
 CTA_MEMORY = 5
+OPENER_MEMORY = 8
+MAX_WORDS = 65
 
 STATE_DIR = Path(__file__).parent / "state"
 STATE_FILE = STATE_DIR / "state.json"
@@ -76,24 +99,37 @@ CTA_VARIANTS = [
 ]
 
 ANTI_SLOP = (
-    "Never use these words or constructions: delve, unlock, unleash, game-changer, "
-    "cutting-edge, harness, elevate, tapestry, realm, 'isn't just X, it's Y', "
-    "'this changes everything', 'here's the thing'."
+    "Never use robotic AI phrases or cliché openers: delve, unlock, unleash, "
+    "game-changer, cutting-edge, harness, elevate, tapestry, realm, "
+    "'isn't just X, it's Y', 'this changes everything', 'here's the thing', "
+    "'nailed it', 'spot on', 'great point', 'fascinating point', "
+    "'thank you so much', 'thanks so much', 'glad you liked', 'so glad you enjoyed', "
+    "'appreciate that', 'it is wild how/that', 'nature always surprises us', "
+    "'totally,' as an opener."
 )
-
 
 _ANTI_SLOP_RE = re.compile(
     r"\b(delve|unlock|unleash|game-changer|cutting-edge|harness|elevate|tapestry|realm)\b"
     r"|isn['’]t just\b.{1,60}\bit['’]s\b"
     r"|this changes everything"
     r"|here['’]s the thing"
-    r"|it is wild that"
+    r"|it['’]?s?\s+(?:is\s+)?wild\s+(?:that|how|to think)"
     r"|nature always surprises us"
     r"|thank you so much"
     r"|thanks so much"
     r"|that is such a fascinating point"
-    r"|^\s*spot on\b",
+    r"|^\s*(?:spot on|nailed it|you nailed|glad you liked|so glad you enjoyed|appreciate that|great point|totally(?=[,!]))\b",
     re.IGNORECASE,
+)
+
+# Detect at least one common emoji/pictograph symbol
+_HAS_EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U0001F1E6-\U0001F1FF"
+    "]",
+    flags=re.UNICODE,
 )
 
 
@@ -103,25 +139,34 @@ class SweepError(Exception):
 
 # ---------------------------------------------------------------- Graph API
 
-def _request_json(req: urllib.request.Request, label: str) -> dict:
-    try:
-        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
-            return json.loads(resp.read().decode())
-    except urllib.error.HTTPError as e:
+def _request_json(req: urllib.request.Request, label: str, retryable: bool = True) -> dict:
+    attempts = GRAPH_RETRIES if retryable else 1
+    for attempt in range(attempts):
         try:
-            payload = json.loads(e.read().decode())
-        except Exception:
-            payload = {}
-        err = (payload.get("error") or {})
-        code = err.get("code")
-        msg = err.get("message", str(e))
-        if code in (190, 102, 10):
-            raise SweepError(f"TOKEN/PERMISSION ERROR (code {code}): {msg}")
-        if code == 4 or code == 17:
-            raise SweepError(f"RATE LIMITED (code {code}): {msg}")
-        raise SweepError(f"Graph API error on {label}: {msg}")
-    except urllib.error.URLError as e:
-        raise SweepError(f"Network error on {label}: {e}")
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+                return json.loads(resp.read().decode())
+        except urllib.error.HTTPError as e:
+            try:
+                payload = json.loads(e.read().decode())
+            except Exception:
+                payload = {}
+            err = (payload.get("error") or {})
+            code = err.get("code")
+            msg = err.get("message", str(e))
+            if code in (190, 102, 10):
+                raise SweepError(f"TOKEN/PERMISSION ERROR (code {code}): {msg}")
+            if code in (4, 17):
+                raise SweepError(f"RATE LIMITED (code {code}): {msg}")
+            if e.code in (429, 500, 502, 503, 504) and attempt + 1 < attempts:
+                time.sleep(2 ** (attempt + 1) + random.uniform(0.2, 0.8))
+                continue
+            raise SweepError(f"Graph API error on {label}: {msg}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt + 1 < attempts:
+                time.sleep(2 ** (attempt + 1) + random.uniform(0.2, 0.8))
+                continue
+            raise SweepError(f"Network error on {label}: {e}")
+    raise SweepError(f"Graph API failed after retries on {label}")
 
 
 def graph(method: str, path: str, params: dict | None = None, body: dict | None = None) -> dict:
@@ -134,7 +179,8 @@ def graph(method: str, path: str, params: dict | None = None, body: dict | None 
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    return _request_json(req, f"{method} /{path}")
+    # Never auto-retry POST writes to prevent duplicate comments on timeout
+    return _request_json(req, f"{method} /{path}", retryable=(method == "GET"))
 
 
 def graph_paginated(path: str, params: dict | None = None, max_pages: int = MAX_PAGES, stop_if=None) -> list[dict]:
@@ -149,7 +195,7 @@ def graph_paginated(path: str, params: dict | None = None, max_pages: int = MAX_
         if not next_url or page_idx + 1 >= max_pages:
             break
         req = urllib.request.Request(next_url, method="GET")
-        data = _request_json(req, f"GET {path} page {page_idx + 2}")
+        data = _request_json(req, f"GET {path} page {page_idx + 2}", retryable=True)
     return items
 
 
@@ -168,27 +214,46 @@ def _clean_generated_text(raw: str) -> str:
     return text
 
 
-def _validate_generated_text(text: str, finish_reason: str) -> str | None:
+def _has_complete_ending(text: str) -> bool:
+    s = text.rstrip()
+    if not s:
+        return False
+    # Accept sentence punctuation or trailing emoji/pictograph
+    if s[-1] in (".", "!", "?", "…", "।", ")", '"', "'"):
+        return True
+    if _HAS_EMOJI_RE.search(s[-2:]):
+        return True
+    return False
+
+
+def _validate_generated_text(text: str, finish_reason: str, require_emoji: bool = True) -> str | None:
     if finish_reason == "MAX_TOKENS":
         return "hit MAX_TOKENS (truncated output)"
-    if len(text) < 12:
+    if len(text) < 15:
         return "too short"
+    words = text.split()
+    if len(words) > MAX_WORDS:
+        return f"too long ({len(words)} words > {MAX_WORDS})"
     if text[-1] in (",", ";", ":", "-", "—"):
         return f"ends with incomplete punctuation ({text[-1]!r})"
+    if not _has_complete_ending(text):
+        return "looks truncated (missing terminal punctuation or emoji)"
     if _ANTI_SLOP_RE.search(text):
         return "matched banned AI-slop phrase"
+    if require_emoji and not _HAS_EMOJI_RE.search(text):
+        return "missing natural emoji"
     return None
 
 
-def _call_gemini_once(prompt: str) -> tuple[str, str]:
+def _call_gemini_once(prompt: str, model: str) -> tuple[str, str]:
     if not GEMINI_KEY:
         raise SweepError("GEMINI_API_KEY missing but a comment needs to be written")
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.9, "maxOutputTokens": 800},
+        "generationConfig": {"temperature": 0.92, "maxOutputTokens": 800},
     }
     req = urllib.request.Request(
-        f"{GEMINI_URL}?key={urllib.parse.quote(GEMINI_KEY)}",
+        f"{_gemini_url(model)}?key={urllib.parse.quote(GEMINI_KEY)}",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"},
         method="POST",
@@ -202,15 +267,15 @@ def _call_gemini_once(prompt: str) -> tuple[str, str]:
         except urllib.error.HTTPError as e:
             last_err = e
             if e.code in (429, 500, 502, 503, 504) and attempt + 1 < GEMINI_RETRIES:
-                time.sleep(2 ** (attempt + 1))
+                time.sleep(2 ** (attempt + 1) + random.uniform(0.2, 0.7))
                 continue
-            raise SweepError(f"Gemini HTTP {e.code}: {e.reason}")
-        except urllib.error.URLError as e:
+            raise SweepError(f"Gemini ({model}) HTTP {e.code}: {e.reason}")
+        except (urllib.error.URLError, TimeoutError) as e:
             last_err = e
             if attempt + 1 < GEMINI_RETRIES:
-                time.sleep(2 ** (attempt + 1))
+                time.sleep(2 ** (attempt + 1) + random.uniform(0.2, 0.7))
                 continue
-            raise SweepError(f"Gemini network error: {last_err}")
+            raise SweepError(f"Gemini ({model}) network error: {last_err}")
 
     try:
         cand = out["candidates"][0]
@@ -218,113 +283,149 @@ def _call_gemini_once(prompt: str) -> tuple[str, str]:
         text = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought")).strip()
         finish_reason = cand.get("finishReason", "")
     except (KeyError, IndexError, TypeError):
-        raise SweepError(f"Gemini returned no text: {json.dumps(out)[:300]}")
+        raise SweepError(f"Gemini ({model}) returned no text: {json.dumps(out)[:300]}")
     return _clean_generated_text(text), finish_reason
 
 
-def gemini(prompt: str) -> str:
+def gemini(prompt: str, require_emoji: bool = True) -> str:
+    models = [GEMINI_MODEL]
+    if GEMINI_FALLBACK_MODEL and GEMINI_FALLBACK_MODEL != GEMINI_MODEL:
+        models.append(GEMINI_FALLBACK_MODEL)
+
     last_reason = "unknown"
-    for attempt in range(2):
-        extra = "" if attempt == 0 else (
-            "\n\nIMPORTANT RETRY NOTE: Previous draft failed quality check "
-            f"({last_reason}). Do NOT start with 'Spot on', 'Thank you so much', "
-            "or 'Thanks so much'. Start directly with a fresh point in 1–2 "
-            "complete, natural plain-text sentences."
-        )
-        text, finish_reason = _call_gemini_once(prompt + extra)
-        reason = _validate_generated_text(text, finish_reason)
-        if not reason:
-            return text
-        last_reason = reason
-    raise SweepError(f"Gemini output failed validation after retry: {last_reason}")
+    for model in models:
+        for attempt in range(2):
+            extra = "" if attempt == 0 else (
+                "\n\nIMPORTANT RETRY NOTE: Previous draft failed quality check "
+                f"({last_reason}). Write 1–2 complete, natural, exciting human "
+                "plain-text sentences with 1–2 fitting emojis, ending cleanly with "
+                "punctuation or an emoji. Zero AI-cliché openers."
+            )
+            try:
+                text, finish_reason = _call_gemini_once(prompt + extra, model=model)
+            except SweepError as e:
+                last_reason = str(e)
+                break  # Try fallback model
+            reason = _validate_generated_text(text, finish_reason, require_emoji=require_emoji)
+            if not reason:
+                return text
+            last_reason = f"{model}: {reason}"
+    raise SweepError(f"Gemini output failed validation after retries/fallback: {last_reason}")
 
 
-VOICE_RULES = f"""You run "ChemistryOnly" on Facebook and write comments like a sharp, funny human
-who genuinely knows everyday chemistry — NEVER like an AI chatbot or textbook.
-Tone: dry/playful humor, smart relatable comparisons, warm and conversational,
-clearly knowledgeable without ever sounding arrogant, lecturing, or oversmart.
-PLAIN TEXT ONLY: Facebook comments do NOT render Markdown — never use *asterisks*,
-#hashes, backticks, or underscores. Skip stiff Latin species names; describe
-things in plain everyday words. 1–2 crisp sentences (max 35–45 words total) with
-0–2 emojis where natural. Share ONE concrete fact, subtle detail, or witty
-anecdote tied directly to the topic — ONLY state science you are 100% sure of;
-never invent numbers. {ANTI_SLOP}
-BANNED AI CLICHÉS: vary your openings every single time — never repeat cliché
-openers like empty praise or robotic compliments. Never address someone by a
-guessed first name when Commenter is "a reader".
-Never mention view counts, "viral", or that content is reposted.
-NEVER give medical or health advice; never claim anything cures or treats disease."""
+VOICE_RULES = f"""You are the real human creator behind the Facebook page "ChemistryOnly".
+Write comments the way a genuinely excited, witty, curious science-lover talks
+to friends in a comment section — NEVER like an AI bot, customer-support agent,
+or dry textbook.
+
+STYLE & ENERGY:
+- Warm, lively, exciting, and genuinely engaging — like someone who actually
+  loves talking about cool everyday chemistry.
+- Always include 1–2 fitting emojis naturally (never spam 4+ emojis in a row).
+- PLAIN TEXT ONLY: Facebook comments do NOT render Markdown — never use
+  *asterisks*, #hashes, backticks, or underscores.
+- Keep it punchy: 1–2 crisp, complete sentences (roughly 15–45 words total).
+- Skip stiff Latin species names; use relatable everyday words and vivid analogies.
+- ONLY state science you are 100% sure of — never invent numbers or studies.
+- {ANTI_SLOP}
+- Never guess or invent a person's name when Commenter is "a reader".
+- Never mention view counts, "viral", or reposting.
+- NEVER give medical or health advice; never claim anything cures or treats disease."""
 
 
-def write_comment(caption: str, cta: str) -> str:
-    caption = (caption or "")[:600] or "(no caption — judge from context)"
+def _openers_block(recent_openers: list[str] | None) -> str:
+    if not recent_openers:
+        return ""
+    sample = ", ".join(f'"{o}"' for o in recent_openers[-OPENER_MEMORY:])
+    return f"\nVARIETY RULE — Do NOT start with any of these recently used openings: {sample}\n"
+
+
+def _extract_opener(text: str) -> str:
+    words = re.findall(r"[A-Za-z0-9'’]+", text)
+    return " ".join(words[:3]) if words else text[:20]
+
+
+def write_comment(caption: str, post_kind: str, cta: str, recent_openers: list[str] | None = None) -> str:
+    caption = (caption or "")[:1500] or "(no caption — keep it fun and broadly about everyday chemistry)"
     prompt = f"""{VOICE_RULES}
+{_openers_block(recent_openers)}
+TASK: Write ONE standalone first-comment on this new ChemistryOnly {post_kind}.
+- It is NOT a greeting or welcome — jump straight into a genuinely cool bonus
+  chemistry detail, relatable real-life twist, or playful thought tied directly
+  to the main post below.
+- Make people want to reply or react! Include 1–2 natural emojis.
+- 1–2 short, complete sentences total, plain text.
+- End naturally with this follow line: "{cta}"
 
-Write ONE standalone first-comment on this new ChemistryOnly post. It is NOT a
-greeting and NOT a welcome — never say "welcome", "glad you're here", or address
-anyone. Open immediately with an intriguing chemistry fact, quick real-world
-anecdote, or clever joke tied to this exact post. Smart, human, playful — 1–2
-short sentences total, plain text. End naturally with this follow line: "{cta}"
-
-Post caption:
+MAIN POST CONTEXT ({post_kind}):
 \"\"\"{caption}\"\"\"
 
 Reply with ONLY the comment text."""
-    return gemini(prompt)
+    return gemini(prompt, require_emoji=True)
 
 
 def write_reply(
     caption: str,
+    post_kind: str,
     user_comment: str,
     commenter_name: str,
     thread_history: list[tuple[str, str]] | None = None,
     reply_turn: int = 1,
+    recent_openers: list[str] | None = None,
 ) -> str:
-    caption = (caption or "")[:400] or "(no caption)"
-    user_comment = (user_comment or "")[:400]
+    caption = (caption or "")[:1500] or "(no caption)"
+    user_comment = (user_comment or "")[:600]
     history_block = ""
     if thread_history:
-        formatted = "\n".join(f"- {who}: \"{msg[:220]}\"" for who, msg in thread_history[-4:])
-        history_block = f"\nEarlier messages in this thread (do NOT repeat facts you already used):\n{formatted}\n"
+        formatted = "\n".join(f"- {who}: \"{msg[:240]}\"" for who, msg in thread_history[-4:])
+        history_block = f"\nEARLIER IN THIS THREAD (do NOT repeat facts or jokes already used):\n{formatted}\n"
 
     turn_note = (
-        "This is your FINAL follow-up reply in this thread (turn 2 of 2). Acknowledge "
-        "their new reply casually like a real person continuing a chat, add one quick "
-        "smart detail or humorous aside, and wrap cleanly."
+        "This is your FINAL follow-up reply in this thread (turn 2 of 2). React "
+        "like a real person continuing a fun chat, drop one quick bonus twist or "
+        "witty nod tied to what they just said, and wrap it up cleanly without "
+        "dragging the thread out."
         if reply_turn >= 2
-        else "This is your first reply to them. Engage directly with what they wrote — "
-        "smart, witty, conversational, zero bot stiffness."
+        else "This is your first reply to them. Make it lively, warm, and genuinely "
+        "engaging — if it feels natural, toss in a quick playful question or "
+        "relatable hook that invites them to reply back!"
     )
 
     if re.search(r"\w", user_comment):
-        task = f"""Reply to this Facebook comment as ChemistryOnly. {turn_note}
-Base your reply FIRST on the commenter's own words — answer their question, joke
-back, or build on their point without talking down to them. Use the post caption
-only as background context. Match their language (if they write in Hindi/Hinglish/
-other, reply naturally in that same language). Do NOT force any "follow our page"
-CTA onto the end of a reply — keep it 100% natural human conversation (1–2 tight
-sentences)."""
-        comment_block = f"Commenter: {commenter_name}\nTheir latest message: \"{user_comment}\""
+        task = f"""TASK: Reply to this Facebook comment as the human creator behind ChemistryOnly.
+{turn_note}
+
+HOW TO BALANCE COMMENT + POST CONTEXT:
+1. READ THE COMMENTER'S EXACT WORDS FIRST: Directly respond to their specific
+   thought, question, joke, critique, or excitement — never give a generic reply
+   that ignores what they actually said.
+2. CONNECT IT TO THE MAIN POST: Use the full main post context below so your
+   reply fits the exact experiment, molecule, or story in the post accurately.
+3. SOUND 100% HUMAN & EXCITING: Conversational rhythm, real personality, 1–2
+   fitting emojis, 1–2 crisp sentences. If they wrote in Hindi, Hinglish, or
+   another language, reply naturally in that exact same language/style!
+4. NO SPAM CTAs: Never tack "Follow our page" onto a reply — keep it pure
+   human conversation."""
+        comment_block = f"Commenter: {commenter_name}\nTheir comment: \"{user_comment}\""
     else:
-        # Reaction-only comment: sticker, GIF, photo, or emoji with no words.
-        task = f"""The commenter posted NO words — only a reaction (sticker, GIF,
-photo, or emoji). NEVER pretend they wrote words or say "Haha true". Give a
-short, warm human nod to their reaction plus ONE clever bite-sized chemistry
-detail or funny aside tied to the post. No "follow us" CTA spam — 1–2 tight
-sentences."""
-        comment_block = f"Commenter: {commenter_name}\nTheir latest message: (reaction only — no text)"
+        task = f"""TASK: The commenter left a reaction-only comment (emoji, sticker, GIF, or photo — no words).
+- NEVER pretend they wrote a sentence or say "Haha true".
+- Give a warm, energetic human nod to their reaction + ONE fun, bite-sized
+  chemistry detail or playful aside tied specifically to the main post below.
+- Include 1–2 fitting emojis, 1–2 crisp sentences, zero "follow us" CTA spam."""
+        comment_block = f"Commenter: {commenter_name}\nTheir comment: (reaction only — no text)"
 
     prompt = f"""{VOICE_RULES}
-
+{_openers_block(recent_openers)}
 {task}
 {history_block}
 {comment_block}
 
-Post caption for background context:
+MAIN POST CONTEXT ({post_kind}):
 \"\"\"{caption}\"\"\"
 
 Reply with ONLY the reply text."""
-    return gemini(prompt)
+    return gemini(prompt, require_emoji=True)
 
 
 # ---------------------------------------------------------------- State
@@ -354,12 +455,21 @@ def pick_cta(state: dict) -> str:
     return cta
 
 
+def record_opener(state: dict, text: str) -> None:
+    opener = _extract_opener(text)
+    if not opener:
+        return
+    recent = state.setdefault("recent_openers", [])
+    recent.append(opener)
+    state["recent_openers"] = recent[-OPENER_MEMORY:]
+
+
 def render_published_md(published_list, stats, activity) -> str:
     first, replies, hidden, errors = stats
     lines = [
         "# ChemistryOnly — Published Posts Dashboard",
         "",
-        f"_Auto-generated by the comment-watcher sweep. Latest run (UTC): "
+        f"_Auto-generated by the comment-watcher sweep. Latest update (UTC): "
         f"{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} — "
         f"first comments: {first} | replies: {replies} | hidden skipped: {hidden} | errors: {errors}_",
         "",
@@ -369,7 +479,7 @@ def render_published_md(published_list, stats, activity) -> str:
         "|---|---|---|---|---|",
     ]
     for p in published_list:
-        cap = p["caption"].replace("|", "/") or "(no caption)"
+        cap = p["caption"].replace("\n", " ").replace("|", "/") or "(no caption)"
         link = f"[{cap}]({p['permalink']})" if p["permalink"] else cap
         created = p["created_time"].replace("T", " ")[:16]
         fc = "yes" if p["page_first_comment"] else ("—" if not p["scanned"] else "NO")
@@ -446,12 +556,19 @@ def _trim_dict(d: dict, limit: int = MAX_REPLIED_MEMORY) -> None:
 
 
 def _is_eligible_comment(msg: str, frm: dict) -> tuple[bool, bool]:
-    """Return (eligible, was_hidden_skipped)."""
+    """Return (eligible, was_hidden_skipped). Blocks URLs & ignored users for ALL authors."""
     frm_id = (frm or {}).get("id")
+    cleaned = (msg or "").strip()
+
+    if frm_id and frm_id in IGNORE_USER_IDS:
+        return False, False
+    # Block link/promo spam from ALL commenters (visible or hidden)
+    if _HAS_URL.search(cleaned):
+        return False, (not bool(frm_id))
+
     if frm_id:
         return True, False
-    cleaned = (msg or "").strip()
-    if len(cleaned) < HIDDEN_MIN_CHARS or not re.search(r"\w", cleaned) or _HAS_URL.search(cleaned):
+    if len(cleaned) < HIDDEN_MIN_CHARS or not re.search(r"\w", cleaned):
         return False, True
     return True, False
 
@@ -463,12 +580,19 @@ def _format_speaker(frm: dict) -> str:
     return (frm or {}).get("name") or "Reader"
 
 
+def _human_sleep() -> None:
+    if not DRY_RUN:
+        time.sleep(random.uniform(2.5, 5.5))
+
+
 def main() -> int:
     if not TOKEN:
         print("FATAL: FB_PAGE_TOKEN not set")
         return 2
 
-    print(f"=== ChemistryOnly sweep | DRY_RUN={DRY_RUN} | {datetime.now(timezone.utc).isoformat()}")
+    now_utc = datetime.now(timezone.utc)
+    today_key = now_utc.strftime("%Y-%m-%d")
+    print(f"=== ChemistryOnly sweep | DRY_RUN={DRY_RUN} | model={GEMINI_MODEL} | {now_utc.isoformat()}")
 
     me = graph("GET", "me", {"fields": "id,name"})
     if me.get("id") != PAGE_ID:
@@ -490,11 +614,6 @@ def main() -> int:
             print(f"[warn] could not list {edge}: {e}")
             continue
         for it in batch:
-            # /posts and /video_reels return one reel under different ids
-            # (post id vs bare video id); they share only the video id inside
-            # their /reel/ permalink. Dedupe on that; /posts wins (canonical
-            # id + absolute permalink). Reels are identified by permalink,
-            # not by which edge they came from.
             if "/reel/" in (it.get("permalink_url") or ""):
                 it["_kind"] = "reel"
             else:
@@ -517,6 +636,11 @@ def main() -> int:
     replied_ids = state["replied_comment_ids"]
     thread_counts = state["thread_reply_counts"]
     thread_last_ts = state.setdefault("thread_last_reply", {})
+    user_daily = state.setdefault("user_daily_replies", {})
+    # Prune stale daily counts older than today
+    for k in list(user_daily.keys()):
+        if not k.startswith(f"{today_key}:"):
+            del user_daily[k]
 
     posted_first, posted_replies, hidden, errors = 0, 0, 0, 0
     actions: list[str] = []
@@ -524,7 +648,6 @@ def main() -> int:
     def caption_of(it: dict) -> str:
         return it.get("message") or it.get("description") or ""
 
-    # --- published posts ledger (kept in sync every sweep) ---
     published: dict[str, dict] = {}
     for it in items.values():
         published[it["id"]] = {
@@ -541,9 +664,11 @@ def main() -> int:
 
     def post_reply_to_target(
         cap: str,
+        post_kind: str,
         target_id: str,
         target_msg: str,
         target_name: str,
+        target_user_id: str | None,
         thread_key: str,
         next_count: int,
         thread_history: list[tuple[str, str]],
@@ -551,13 +676,19 @@ def main() -> int:
         nonlocal posted_replies, errors
         if target_id in replied_ids:
             return False
+        if target_user_id and MAX_REPLIES_PER_USER_PER_DAY > 0:
+            day_user_key = f"{today_key}:{target_user_id}"
+            if user_daily.get(day_user_key, 0) >= MAX_REPLIES_PER_USER_PER_DAY:
+                return False
         try:
             text = write_reply(
                 cap,
+                post_kind,
                 target_msg,
                 target_name,
                 thread_history=thread_history,
                 reply_turn=next_count,
+                recent_openers=state.get("recent_openers", []),
             )
         except SweepError as e:
             print(f"[warn] gemini reply to {target_id}: {e}")
@@ -579,6 +710,10 @@ def main() -> int:
             replied_ids[target_id] = res.get("id") or "posted"
             thread_counts[thread_key] = next_count
             thread_last_ts[thread_key] = now_iso
+            if target_user_id:
+                day_user_key = f"{today_key}:{target_user_id}"
+                user_daily[day_user_key] = user_daily.get(day_user_key, 0) + 1
+            record_opener(state, text)
             registry.append({
                 "ts": now_iso,
                 "type": "reply",
@@ -589,7 +724,7 @@ def main() -> int:
                 "text": text,
             })
         posted_replies += 1
-        time.sleep(2)
+        _human_sleep()
         return True
 
     try:
@@ -597,6 +732,7 @@ def main() -> int:
             if posted_first >= MAX_FIRST_COMMENTS and posted_replies >= MAX_REPLIES:
                 break
             iid = it["id"]
+            post_kind = it.get("_kind", "post")
             cap = caption_of(it)
             try:
                 all_comments = graph_paginated(
@@ -659,13 +795,13 @@ def main() -> int:
             if not page_commented and posted_first < MAX_FIRST_COMMENTS:
                 cta = pick_cta(state)
                 try:
-                    text = write_comment(cap, cta)
+                    text = write_comment(cap, post_kind, cta, recent_openers=state.get("recent_openers", []))
                 except SweepError as e:
                     print(f"[warn] gemini first-comment for {iid}: {e}")
                     errors += 1
                 else:
                     if DRY_RUN:
-                        actions.append(f"FIRST COMMENT on {it['_kind']} {iid}:\n    {text}")
+                        actions.append(f"FIRST COMMENT on {post_kind} {iid}:\n    {text}")
                     else:
                         try:
                             res = graph("POST", f"{iid}/comments", body={"message": text})
@@ -675,11 +811,12 @@ def main() -> int:
                         else:
                             now_iso = datetime.now(timezone.utc).isoformat()
                             actions.append(
-                                f"FIRST COMMENT on {it['_kind']} {iid} (id {res.get('id')}):\n    {text}"
+                                f"FIRST COMMENT on {post_kind} {iid} (id {res.get('id')}):\n    {text}"
                             )
                             first_commented[iid] = res.get("id") or "posted"
                             if pub is not None:
                                 pub["page_first_comment"] = True
+                            record_opener(state, text)
                             registry.append({
                                 "ts": now_iso,
                                 "type": "first_comment",
@@ -688,7 +825,7 @@ def main() -> int:
                                 "text": text,
                             })
                     posted_first += 1
-                    time.sleep(2)
+                    _human_sleep()
 
             # --- Pass 2: replies in threads started by a user comment
             for c in comments:
@@ -734,23 +871,21 @@ def main() -> int:
                         continue
                     post_reply_to_target(
                         cap=cap,
+                        post_kind=post_kind,
                         target_id=c["id"],
                         target_msg=c_msg,
                         target_name=frm.get("name", "") or "a reader",
+                        target_user_id=frm_id,
                         thread_key=thread_key,
                         next_count=1,
                         thread_history=[],
                     )
                 else:
-                    # Follow-up mode (turn 2 of 2): reply once more if the user
-                    # replied back after our turn-1 reply and we haven't answered
-                    # that specific message yet.
                     last_page_dt = max(
                         (dt for r in page_replies if (dt := _parse_dt(r.get("created_time", ""))) is not None),
                         default=None,
                     )
                     if last_page_dt is None:
-                        # Fall back to local timestamp with 5s skew cushion if Graph lags.
                         st_dt = _parse_dt(thread_last_ts.get(thread_key, ""))
                         if st_dt is not None:
                             last_page_dt = st_dt - timedelta(seconds=5)
@@ -779,11 +914,14 @@ def main() -> int:
                         msg = (r.get("message") or "").strip()
                         if msg:
                             history.append((_format_speaker(r.get("from") or {}), msg))
+                    t_frm = target.get("from") or {}
                     post_reply_to_target(
                         cap=cap,
+                        post_kind=post_kind,
                         target_id=target["id"],
                         target_msg=target.get("message", ""),
-                        target_name=(target.get("from") or {}).get("name", "") or "a reader",
+                        target_name=t_frm.get("name", "") or "a reader",
+                        target_user_id=t_frm.get("id"),
                         thread_key=thread_key,
                         next_count=2,
                         thread_history=history,
@@ -811,7 +949,9 @@ def main() -> int:
                         if hidden_skip:
                             hidden += 1
                         continue
-                    partner_id = r_frm.get("id") or f"hidden:{r['id']}"
+                    # Group hidden-author replies under one shared bucket per root Page comment
+                    # so MAX_REPLIES_PER_THREAD cannot be bypassed infinitely.
+                    partner_id = r_frm.get("id") or "hidden"
                     by_partner.setdefault(partner_id, []).append(r)
 
                 for partner_id, partner_msgs in by_partner.items():
@@ -839,44 +979,57 @@ def main() -> int:
                             break
                         r_frm = r.get("from") or {}
                         r_id = r_frm.get("id")
-                        r_partner = r_id or f"hidden:{r['id']}"
+                        r_partner = r_id or "hidden"
                         if r_id == PAGE_ID or r_partner == partner_id:
                             msg = (r.get("message") or "").strip()
                             if msg:
                                 history.append((_format_speaker(r_frm), msg))
+                    t_frm = target.get("from") or {}
                     post_reply_to_target(
                         cap=cap,
+                        post_kind=post_kind,
                         target_id=target["id"],
                         target_msg=target.get("message", ""),
-                        target_name=(target.get("from") or {}).get("name", "") or "a reader",
+                        target_name=t_frm.get("name", "") or "a reader",
+                        target_user_id=t_frm.get("id"),
                         thread_key=thread_key,
                         next_count=effective_replies + 1,
                         thread_history=history,
                     )
     finally:
-        _trim_dict(first_commented)
-        _trim_dict(replied_ids)
-        _trim_dict(thread_counts)
-        _trim_dict(thread_last_ts)
-        save_json(STATE_FILE, state)
-        if not DRY_RUN:
+        # Decide whether state/dashboard should be written (avoid no-op commits every 10 mins)
+        had_actions = (posted_first + posted_replies) > 0
+        last_dash = _parse_dt(state.get("last_dashboard_update", ""))
+        heartbeat_due = (
+            last_dash is None
+            or (datetime.now(timezone.utc) - last_dash) >= timedelta(hours=DASHBOARD_HEARTBEAT_HOURS)
+        )
+
+        if not DRY_RUN and (had_actions or heartbeat_due):
+            _trim_dict(first_commented)
+            _trim_dict(replied_ids)
+            _trim_dict(thread_counts)
+            _trim_dict(thread_last_ts)
+            if len(registry) > MAX_REGISTRY_ENTRIES:
+                registry = registry[-MAX_REGISTRY_ENTRIES:]
+            state["last_dashboard_update"] = datetime.now(timezone.utc).isoformat()
+            save_json(STATE_FILE, state)
             save_json(REGISTRY_FILE, registry)
 
-        # --- persist published posts ledger + dashboard (always, even in dry run)
-        published_list = sorted(published.values(), key=lambda p: p["created_time"], reverse=True)
-        save_json(PUBLISHED_JSON, {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            "window_days": WINDOW_DAYS,
-            "posts": published_list,
-        })
-        PUBLISHED_MD.write_text(
-            render_published_md(
-                published_list,
-                (posted_first, posted_replies, hidden, errors),
-                registry[-20:],
-            ),
-            encoding="utf-8",
-        )
+            published_list = sorted(published.values(), key=lambda p: p["created_time"], reverse=True)
+            save_json(PUBLISHED_JSON, {
+                "updated_at": state["last_dashboard_update"],
+                "window_days": WINDOW_DAYS,
+                "posts": published_list,
+            })
+            PUBLISHED_MD.write_text(
+                render_published_md(
+                    published_list,
+                    (posted_first, posted_replies, hidden, errors),
+                    registry[-20:],
+                ),
+                encoding="utf-8",
+            )
 
     print("\n=== SUMMARY ===")
     print(f"first comments: {posted_first} | replies: {posted_replies} | hidden skipped: {hidden} | errors: {errors}")
@@ -886,6 +1039,12 @@ def main() -> int:
         print("nothing to do this sweep")
     if DRY_RUN:
         print("\n(DRY RUN — nothing was posted to Facebook)")
+
+    # Surface real failures in GitHub Actions instead of silently exiting green
+    if errors > 0 and (posted_first + posted_replies) == 0:
+        return 1
+    if errors >= 3:
+        return 1
     return 0
 
 
