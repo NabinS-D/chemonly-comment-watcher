@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-19T18:04:09.506341+00:00",
+  "updated_at": "2026-12-19T19:04:31.974682+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122116720935560724",
+      "kind": "reel",
+      "created_time": "2026-12-19T19:01:10+0000",
+      "permalink": "https://www.facebook.com/reel/1183071594452504/",
+      "caption": "Does ice-cold water really shock your stomach after a hot meal?\nYour stomach warms cold water to body temperature within minutes—no 'solidif",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122116698027560724",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "Why does fresh pineapple make your tongue tingle and burn?\nIt contains bromelain, an enzyme that literally breaks down proteins on the surfa",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
