@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-19T15:54:17.732583+00:00",
+  "updated_at": "2026-12-19T18:04:09.506341+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122116698027560724",
+      "kind": "reel",
+      "created_time": "2026-12-19T18:00:26+0000",
+      "permalink": "https://www.facebook.com/reel/945029005269038/",
+      "caption": "Why does fresh pineapple make your tongue tingle and burn?\nIt contains bromelain, an enzyme that literally breaks down proteins on the surfa",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122116657821560724",
       "kind": "post",
@@ -10,7 +21,7 @@
       "caption": "Staring closely at phones and laptops cuts your blinking rate in half and locks eye focusing muscles tight.\n\nTry the 20-20-20 rule today: ev",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
