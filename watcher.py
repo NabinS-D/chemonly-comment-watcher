@@ -349,13 +349,12 @@ def write_comment(caption: str, post_kind: str, cta: str, recent_openers: list[s
     caption = (caption or "")[:1500] or "(no caption — keep it fun and broadly about everyday chemistry)"
     prompt = f"""{VOICE_RULES}
 {_openers_block(recent_openers)}
-TASK: Write ONE standalone first-comment on this new ChemistryOnly {post_kind}.
-- It is NOT a greeting or welcome — jump straight into a genuinely cool bonus
-  chemistry detail, relatable real-life twist, or playful thought tied directly
-  to the main post below.
-- Make people want to reply or react! Include 1–2 natural emojis.
+TASK: Write ONE standalone first-comment on this new ChemistryOnly {post_kind} engineered to spark actual human replies.
+- Sentence 1: Jump straight into ONE surprising everyday chemistry detail or myth-busting twist tied directly to the post below (1–2 natural emojis). Never use a generic greeting.
+- Sentence 2: End with ONE punchy, low-friction personal-habit or A-vs-B debate question that takes 2 seconds to answer (e.g., "Team A or Team B?", "Be honest — do you still do this?", "Myth or real — did you believe this growing up?"). NEVER ask passive textbook trivia like "Did you know...?" or "Isn't chemistry cool?".
 - 1–2 short, complete sentences total, plain text.
-- End naturally with this follow line: "{cta}"
+- Put this follow line on a new line at the end (NEVER put "/" or "|" before it):
+{cta}
 
 MAIN POST CONTEXT ({post_kind}):
 \"\"\"{caption}\"\"\"
