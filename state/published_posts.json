@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-22T13:04:12.822482+00:00",
+  "updated_at": "2026-12-22T17:04:11.647098+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122118040827560724",
+      "kind": "post",
+      "created_time": "2026-12-22T17:00:02+0000",
+      "permalink": "https://www.facebook.com/122113475811560724/posts/122118040827560724",
+      "caption": "Tossing freshly crushed garlic straight into a sizzling hot pan shuts off its best natural health compounds before they even form.\n\nWait jus",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122117953881560724",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "Boiled water tastes weirdly flat because you literally cooked all the air out of it 💧🫖 Notice the difference or does all water taste the sam",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
