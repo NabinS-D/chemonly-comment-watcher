@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-23T15:34:36.479975+00:00",
+  "updated_at": "2026-12-23T17:04:31.717573+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122118433113560724",
+      "kind": "post",
+      "created_time": "2026-12-23T17:00:02+0000",
+      "permalink": "https://www.facebook.com/122113475811560724/posts/122118433113560724",
+      "caption": "Many of us heard in school that glass is a super-slow liquid because 600-year-old cathedral windows are thicker at the bottom.\n\nTurns out an",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122118409791560724",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "🛑 WAIT! Stop pouring that honey!\n\nIf your water is still boiling, you’re literally cooking the health right out of your raw honey. 🍯🔥\n\nRaw h",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
