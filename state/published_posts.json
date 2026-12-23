@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-23T17:04:31.717573+00:00",
+  "updated_at": "2026-12-23T21:04:13.590358+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122118530253560724",
+      "kind": "post",
+      "created_time": "2026-12-23T21:00:01+0000",
+      "permalink": "https://www.facebook.com/122113475811560724/posts/122118530253560724",
+      "caption": "Staring at a screen cuts your blink rate in half! Every 20 minutes, look at something 20 feet away for 20 seconds so your eyes can reset.\n\n#",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122118433113560724",
       "kind": "post",
@@ -10,7 +21,7 @@
       "caption": "Many of us heard in school that glass is a super-slow liquid because 600-year-old cathedral windows are thicker at the bottom.\n\nTurns out an",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
