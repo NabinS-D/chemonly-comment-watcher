@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-27T01:04:07.768089+00:00",
+  "updated_at": "2026-12-27T13:04:08.649647+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122119895571560724",
+      "kind": "reel",
+      "created_time": "2026-12-27T13:00:18+0000",
+      "permalink": "https://www.facebook.com/reel/1735234118235467/",
+      "caption": "STOP brushing your teeth right after coffee—acid softens your enamel so you're literally scrubbing it away ☕🪥 Brush before c#EverydayScience",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122119713183560724",
       "kind": "post",
@@ -10,7 +21,7 @@
       "caption": "Adding a pinch of salt to pasta water barely changes the boiling point (~0.04°C)—Italian chefs really do it to season the noodle from the in",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
