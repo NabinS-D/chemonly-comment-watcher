@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-27T13:04:08.649647+00:00",
+  "updated_at": "2026-12-28T13:04:11.662534+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122120273157560724",
+      "kind": "reel",
+      "created_time": "2026-12-28T13:00:14+0000",
+      "permalink": "https://www.facebook.com/reel/2297299304330867/",
+      "caption": "NEVER drink water after eating spicy chili—it literally spreads the burn across your mouth 🌶️🔥 Team milk, bread, or suffer through it?\n\nFoll",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122119895571560724",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "STOP brushing your teeth right after coffee—acid softens your enamel so you're literally scrubbing it away ☕🪥 Brush before c#EverydayScience",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
