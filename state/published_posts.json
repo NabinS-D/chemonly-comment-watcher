@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-28T13:04:11.662534+00:00",
+  "updated_at": "2026-12-28T17:04:04.164851+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122120338263560724",
+      "kind": "post",
+      "created_time": "2026-12-28T17:00:01+0000",
+      "permalink": "https://www.facebook.com/122113475811560724/posts/122120338263560724",
+      "caption": "Seeing fizzy foam in a jar feels like you created a cleaning superpower — yet mixing vinegar and baking soda ahead of time mostly leaves you",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122120273157560724",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "NEVER drink water after eating spicy chili—it literally spreads the burn across your mouth 🌶️🔥 Team milk, bread, or suffer through it?\n\nFoll",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -1370,17 +1381,6 @@
       "created_time": "2026-12-03T13:25:04+0000",
       "permalink": "https://www.facebook.com/122113475811560724/posts/1156567900293031?substory_index=1156567900293031",
       "caption": "Introducing ChemistryOnly! 🧪✨Where reactions tell the story. No watered-down science, no boring textbook lectures — just the raw, beautiful,",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
-      "user_comments": []
-    },
-    {
-      "id": "1546725888520078_1167389712817389",
-      "kind": "post",
-      "created_time": "2026-12-03T13:23:08+0000",
-      "permalink": "https://www.facebook.com/122113475811560724/posts/1167389712817389?substory_index=1167389712817389",
-      "caption": "",
       "scanned": true,
       "page_first_comment": true,
       "top_level_comments": 1,
