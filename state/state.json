@@ -1,10 +1,10 @@
 {
   "recent_ctas": [
-    "New experiment drops daily ⚡",
     "More everyday science tomorrow ⚗️",
     "Follow along for more science gems 🧪",
     "Follow for daily chemistry wow ✨",
-    "Daily chemistry drops — hit follow 👇"
+    "Daily chemistry drops — hit follow 👇",
+    "Follow for your daily dose of wow 🔬"
   ],
   "thread_last_reply": {
     "122111876955560724_1489878789943258": "2026-12-10T15:53:38.334906+00:00",
@@ -106,7 +106,8 @@
     "1546725888520078_122120273157560724": "122120273157560724_3314817178718088",
     "1546725888520078_122120338263560724": "122120338263560724_1880002176609498",
     "1546725888520078_122120615151560724": "122120615151560724_1652457839533170",
-    "1546725888520078_122120687031560724": "122120687031560724_1649415010293264"
+    "1546725888520078_122120687031560724": "122120687031560724_1649415010293264",
+    "1546725888520078_122120977791560724": "122120977791560724_1651372956260610"
   },
   "replied_comment_ids": {
     "122111876955560724_1489878789943258": "122111876955560724_1904833467182703",
@@ -196,18 +197,16 @@
     "122120338263560724_1175103572012606": 1
   },
   "_seeded_v2": true,
-  "user_daily_replies": {
-    "2026-12-29:30080278324909694": 1
-  },
-  "last_dashboard_update": "2026-12-29T17:04:14.760389+00:00",
+  "user_daily_replies": {},
+  "last_dashboard_update": "2026-12-30T13:04:24.614983+00:00",
   "recent_openers": [
-    "That invisible chromium",
     "That tiny sprinkle",
     "Staining your teeth",
     "Water just acts",
     "That fun volcano",
     "Appreciate the reaction",
     "Refrigerating bread actually",
-    "That afternoon carb"
+    "That afternoon carb",
+    "Those sad floppy"
   ]
 }
