@@ -1,7 +1,18 @@
 {
-  "updated_at": "2027-01-02T13:03:56.863791+00:00",
+  "updated_at": "2027-01-02T17:04:31.252292+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1546725888520078_122122073187560724",
+      "kind": "post",
+      "created_time": "2027-01-02T17:00:03+0000",
+      "permalink": "https://www.facebook.com/122113475811560724/posts/122122073187560724",
+      "caption": "Most people forget water all busy afternoon, then try chugging a whole bottle at midnight.\n\nAim for pale straw yellow throughout the day wit",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1546725888520078_122122000977560724",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "Superglue stays liquid inside the tube because it literally needs moisture from the air to harden 🧪💧 Ever accidentally glued your fingers to",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -1299,9 +1310,9 @@
       ]
     },
     {
-      "id": "1546725888520078_122108731023560724",
+      "id": "2262385367669802",
       "kind": "reel",
-      "created_time": "2026-12-04T08:35:17+0000",
+      "created_time": "2026-12-04T08:35:06+0000",
       "permalink": "https://www.facebook.com/reel/2262385367669802/",
       "caption": "How Do Puddles Dry Without Ever Boiling? ☀️💧 Fast-moving surface molecules escape into the air one by one through evaporation! Follow Chemis",
       "scanned": true,
@@ -1426,21 +1437,10 @@
       "created_time": "2026-12-03T14:31:27+0000",
       "permalink": "https://www.facebook.com/reel/1861028255414971/",
       "caption": "School told you there are 3 states of matter. Solid, liquid, gas. Simple, neat, and easy to memorize for a Friday quiz.\n\nExcept the universe",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 4,
-      "user_comments": [
-        {
-          "name": "(hidden)",
-          "message": "We were traditionally taught three states of matter—solid, liquid, and gas—but science reveals a much more fascinating reality! From the ele",
-          "created_time": "2026-12-03T18:39:35+0000"
-        },
-        {
-          "name": "Physicsonly",
-          "message": "Wow",
-          "created_time": "2026-12-05T01:29:46+0000"
-        }
-      ]
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
+      "user_comments": []
     }
   ]
 }
